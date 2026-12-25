@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented here.
 
+## [0.0.2] - 2026-12-26
+
+### Changed
+- Renamed the app identity to Walls of Freedom.
+- Added the unofficial, non-commercial fan-project disclaimer to the README and start screen.
+- Updated project links to the intended `walls-of-freedom` repository URL.
+
+### Scope
+- Phase 0 only; no gameplay systems or franchise-specific content.
+
 ## [0.0.1] - 2026-12-26
 
 ### Added
