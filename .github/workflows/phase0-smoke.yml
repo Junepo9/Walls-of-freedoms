@@ -1,0 +1,51 @@
+name: Phase 0 Smoke Test
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  godot-smoke:
+    name: Godot 4.8 headless import and startup
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Download Godot 4.8-stable Linux
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 \
+            "https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip" \
+            --output godot.zip
+          unzip -q godot.zip
+          chmod +x Godot_v4.8-stable_linux.x86_64
+          echo "$GITHUB_WORKSPACE" >> "$GITHUB_PATH"
+
+      - name: Import project
+        shell: bash
+        run: |
+          set -euo pipefail
+          ./Godot_v4.8-stable_linux.x86_64 --headless --path . --import 2>&1 | tee import.log
+          if grep -q "SCRIPT ERROR" import.log; then
+            echo "::error::Script error detected during import"
+            exit 1
+          fi
+
+      - name: Run main scene smoke test
+        shell: bash
+        run: |
+          set -euo pipefail
+          ./Godot_v4.8-stable_linux.x86_64 --headless --path . --quit-after 2 2>&1 | tee startup.log
+          if grep -q "SCRIPT ERROR" startup.log; then
+            echo "::error::Script error detected during startup"
+            exit 1
+          fi
+          grep -q "PHASE0_OK" startup.log
