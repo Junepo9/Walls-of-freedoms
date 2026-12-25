@@ -1,0 +1,9 @@
+# Godot 4.x
+.godot/
+exports/
+*.apk
+*.translation
+
+# Editor / OS
+.DS_Store
+Thumbs.db
