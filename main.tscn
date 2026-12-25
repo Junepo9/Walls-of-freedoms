@@ -2,8 +2,21 @@
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_background"]
-bg_color = Color(0.055, 0.067, 0.09, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_overlay"]
+bg_color = Color(0.075, 0.09, 0.12, 0.96)
+border_color = Color(0.28, 0.36, 0.46, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+content_margin_left = 28.0
+content_margin_top = 24.0
+content_margin_right = 28.0
+content_margin_bottom = 24.0
 
 [node name="Main" type="Control"]
 layout_mode = 3
@@ -21,23 +34,49 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.055, 0.067, 0.09, 1)
+color = Color(0.035, 0.047, 0.067, 1)
 
-[node name="Title" type="Label" parent="."]
+[node name="StartOverlay" type="PanelContainer" parent="."]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -180.0
-offset_top = -18.0
-offset_right = 180.0
-offset_bottom = 18.0
+offset_left = -470.0
+offset_top = -145.0
+offset_right = 470.0
+offset_bottom = 145.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_colors/font_color = Color(0.88, 0.91, 0.96, 1)
-theme_override_font_sizes/font_size = 28
-text = "Phase 0 — Project Ready"
+theme_override_styles/panel = SubResource("StyleBoxFlat_overlay")
+
+[node name="Content" type="VBoxContainer" parent="StartOverlay"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 18
+
+[node name="Title" type="Label" parent="StartOverlay/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.93, 0.95, 0.98, 1)
+theme_override_font_sizes/font_size = 44
+text = "Walls of Freedom"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Subtitle" type="Label" parent="StartOverlay/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.69, 0.76, 0.85, 1)
+theme_override_font_sizes/font_size = 19
+text = "An unofficial fan tribute inspired by Attack on Titan"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Disclaimer" type="Label" parent="StartOverlay/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.82, 0.88, 1)
+theme_override_font_sizes/font_size = 16
+text = "UNOFFICIAL FAN PROJECT — Not affiliated with or endorsed by Attack on Titan rights holders. All assets are original. Free and non-commercial."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
