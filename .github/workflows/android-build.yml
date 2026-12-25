@@ -109,6 +109,9 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p build
+          export GODOT_ANDROID_KEYSTORE_DEBUG_PATH="$HOME/.android/debug.keystore"
+          export GODOT_ANDROID_KEYSTORE_DEBUG_USER="androiddebugkey"
+          export GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD="android"
           godot --headless --path . --export-debug "Android" build/walls-of-freedom-debug.apk
           test -s build/walls-of-freedom-debug.apk
           unzip -t build/walls-of-freedom-debug.apk
