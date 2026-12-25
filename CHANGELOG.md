@@ -7,7 +7,8 @@ All notable changes to this project are documented here.
 ### Changed
 - Renamed the app identity to Walls of Freedom.
 - Added the unofficial, non-commercial fan-project disclaimer to the README and start screen.
-- Updated project links to the intended `walls-of-freedom` repository URL.
+- Updated project links to the renamed `Walls-of-freedoms` repository URL.
+- Add Android APK build workflow.
 
 ### Scope
 - Phase 0 only; no gameplay systems or franchise-specific content.
