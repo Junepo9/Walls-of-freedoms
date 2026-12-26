@@ -4,6 +4,8 @@
 
 [resource]
 shader = ExtResource("1_toon")
-shader_parameter/base_color = Color(0.24, 0.28, 0.3, 1)
-shader_parameter/rim_strength = 0.08
-shader_parameter/rim_color = Color(0.63, 0.69, 0.73, 1)
+shader_parameter/base_color = Color(0.39, 0.21, 0.15, 1)
+shader_parameter/rim_strength = 0.055
+shader_parameter/rim_color = Color(0.83, 0.61, 0.45, 1)
+shader_parameter/roof_tiles = true
+shader_parameter/tile_color = Color(0.22, 0.12, 0.095, 1)
