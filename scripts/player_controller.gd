@@ -1,16 +1,19 @@
 extends CharacterBody3D
 
-@export var walk_speed: float = 4.2
-@export var run_speed: float = 6.3
+@export var walk_speed: float = 3.5
+@export var run_speed: float = 8.0
 @export var jump_velocity: float = 5.2
 @export var gravity_strength: float = 18.0
-@export var acceleration: float = 16.0
+@export var acceleration: float = 20.0
 @export var orbit_sensitivity: float = 0.0042
+@export var run_threshold: float = 0.65
 
 var _camera_pivot: Node3D
 var _spring_arm: SpringArm3D
+var _follow_camera: Camera3D
 var _camera_yaw: float = 0.0
-var _camera_pitch: float = 0.23
+# Negative arm pitch raises the camera (looking down); positive lowers it (looking up).
+var _camera_pitch: float = -0.18
 var _joystick_direction: Vector2 = Vector2.ZERO
 var _joystick_finger: int = -1
 var _orbit_finger: int = -1
@@ -22,11 +25,13 @@ var _visual: Node3D
 
 func _ready() -> void:
 	_visual = get_node("Visual") as Node3D
+	_visual.set_process(true)
 
 
 func configure_camera(pivot: Node3D) -> void:
 	_camera_pivot = pivot
 	_spring_arm = pivot.get_node("SpringArm3D") as SpringArm3D
+	_follow_camera = _spring_arm.get_node("FollowCamera") as Camera3D
 
 
 func request_jump() -> void:
@@ -105,10 +110,10 @@ func _physics_process(delta: float) -> void:
 	if move_direction.length_squared() > 1.0:
 		move_direction = move_direction.normalized()
 
-	var horizontal_velocity := Vector3(velocity.x, 0.0, velocity.z)
-	var running := _joystick_direction.length() > 0.78 or Input.is_key_pressed(KEY_SHIFT)
+	var running := _joystick_direction.length() >= run_threshold or Input.is_key_pressed(KEY_SHIFT)
 	var target_speed := run_speed if running else walk_speed
 	var target_velocity := move_direction * target_speed
+	var horizontal_velocity := Vector3(velocity.x, 0.0, velocity.z)
 	horizontal_velocity = horizontal_velocity.move_toward(target_velocity, acceleration * delta)
 	velocity.x = horizontal_velocity.x
 	velocity.z = horizontal_velocity.z
@@ -128,7 +133,14 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 	var horizontal_speed := Vector2(velocity.x, velocity.z).length()
-	_visual.call("set_motion_intensity", clampf(horizontal_speed / run_speed, 0.0, 1.0))
+	var moving := move_direction.length_squared() > 0.001
+	var airborne := not is_on_floor()
+	_visual.call(
+		"set_motion_state",
+		clampf(horizontal_speed / run_speed, 0.0, 1.0),
+		running and moving,
+		airborne
+	)
 
 
 func _process(delta: float) -> void:
@@ -140,6 +152,9 @@ func _process(delta: float) -> void:
 	_camera_pivot.rotation.y = _camera_yaw
 	if _spring_arm != null:
 		_spring_arm.rotation.x = _camera_pitch
+	if _follow_camera != null:
+		var target_fov := 75.0 if _visual != null and _visual.get("is_running") else 68.0
+		_follow_camera.fov = lerpf(_follow_camera.fov, target_fov, 1.0 - exp(-5.0 * delta))
 
 
 func _read_movement_input() -> Vector2:
@@ -169,4 +184,8 @@ func _update_joystick(position: Vector2, viewport_size: Vector2) -> void:
 
 func _apply_orbit(relative_motion: Vector2) -> void:
 	_camera_yaw -= relative_motion.x * orbit_sensitivity
-	_camera_pitch = clampf(_camera_pitch - relative_motion.y * orbit_sensitivity * 0.78, 0.08, 0.82)
+	_camera_pitch = clampf(
+		_camera_pitch - relative_motion.y * orbit_sensitivity,
+		deg_to_rad(-45.0),
+		deg_to_rad(75.0)
+	)
