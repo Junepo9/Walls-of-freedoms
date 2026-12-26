@@ -49,7 +49,7 @@ func _physics_process(delta: float) -> void:
 	# The Visual root remains fixed; only the torso leans and articulated joints rotate.
 	rotation = Vector3.ZERO
 	position = Vector3.ZERO
-	_pelvis.position.y = 0.99 + absf(stride) * (0.035 if _is_running else 0.015)
+	_pelvis.position.y = 0.99 + absf(stride) * (0.11 if _is_running else 0.025)
 	_torso.position.y = 0.42 + breathing
 	_torso.rotation.x = -0.15 * _motion_intensity if _is_running else 0.0
 	_torso.rotation.x -= 0.08 * jump
