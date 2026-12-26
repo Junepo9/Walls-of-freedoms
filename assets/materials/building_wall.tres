@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3]
+
+[ext_resource type="Shader" path="res://shaders/toon.gdshader" id="1_toon"]
+[ext_resource type="ShaderMaterial" path="res://assets/materials/outline_shared.tres" id="2_outline"]
+
+[resource]
+shader = ExtResource("1_toon")
+next_pass = ExtResource("2_outline")
+shader_parameter/base_color = Color(0.54, 0.55, 0.51, 1)
+shader_parameter/rim_strength = 0.08
+shader_parameter/rim_color = Color(0.74, 0.78, 0.77, 1)
+shader_parameter/window_pattern = true
+shader_parameter/window_color = Color(0.16, 0.21, 0.25, 1)
+shader_parameter/window_columns = 5.0
+shader_parameter/window_rows = 9.0
