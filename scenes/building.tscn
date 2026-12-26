@@ -45,7 +45,7 @@ mesh = SubResource("BoxMesh_roof_ridge")
 material_override = ExtResource("2_roof")
 
 [node name="Chimney" type="MeshInstance3D" parent="."]
-position = Vector3(-4.3, 37.3, -3.2)
+position = Vector3(-4.3, 35.7, -3.2)
 mesh = SubResource("BoxMesh_chimney")
 material_override = ExtResource("1_wall")
 
