@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""Structural checks for the Phase 1A Godot project layout."""
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+REQUIRED_FILES = [
+    "scenes/character.tscn",
+    "scenes/building.tscn",
+    "scenes/game.tscn",
+    "scripts/character_visual.gd",
+    "scripts/player_controller.gd",
+    "scripts/game.gd",
+    "shaders/toon.gdshader",
+    "shaders/outline.gdshader",
+    "assets/materials/skin.tres",
+    "assets/materials/hair.tres",
+    "assets/materials/jacket.tres",
+    "assets/materials/pants.tres",
+    "assets/materials/boots.tres",
+    "assets/materials/gear.tres",
+    "assets/materials/building_wall.tres",
+    "assets/materials/building_roof.tres",
+    "assets/materials/ground.tres",
+]
+
+
+def read(path: str) -> str:
+    return (ROOT / path).read_text(encoding="utf-8")
+
+
+def main() -> None:
+    missing = [path for path in REQUIRED_FILES if not (ROOT / path).is_file()]
+    assert not missing, f"Missing required Phase 1A files: {missing}"
+
+    project = read("project.godot")
+    assert 'run/main_scene="res://scenes/game.tscn"' in project
+    assert 'renderer/rendering_method.mobile="gl_compatibility"' in project
+    assert "display/window/size/viewport_width=1280" in project
+    assert "display/window/size/viewport_height=720" in project
+
+    character = read("scenes/character.tscn")
+    for node_name in (
+        "Visual", "Hips", "Torso", "Head", "UpperArmL", "UpperArmR",
+        "ForearmL", "ForearmR", "ThighL", "ThighR", "ShinL", "ShinR",
+        "GasTankL", "GasTankR", "UtilityPodL", "UtilityPodR",
+    ):
+        assert f'name="{node_name}"' in character, f"Character node missing: {node_name}"
+
+    building = read("scenes/building.tscn")
+    assert '[node name="Building" type="StaticBody3D"' in building
+    assert '"anchorable"' in building
+
+    game = read("scenes/game.tscn")
+    assert 'path="res://scripts/game.gd"' in game
+    game_script = read("scripts/game.gd")
+    assert "PHASE1A_OK" in game_script
+    assert "range(5)" in game_script
+
+    controller = read("scripts/player_controller.gd")
+    for token in ("move_and_slide()", "SpringArm3D", "request_jump", "InputEventScreenDrag"):
+        assert token in controller, f"Controller behavior missing: {token}"
+
+    toon = read("shaders/toon.gdshader")
+    outline = read("shaders/outline.gdshader")
+    assert "diffuse_toon" in toon and "specular_disabled" in toon
+    assert "cull_front" in outline and "VERTEX += NORMAL" in outline
+
+    print("PHASE1A_STRUCTURE_OK")
+
+
+if __name__ == "__main__":
+    main()
