@@ -1,7 +1,8 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="ShaderMaterial" path="res://assets/materials/building_wall.tres" id="1_wall"]
 [ext_resource type="ShaderMaterial" path="res://assets/materials/building_roof.tres" id="2_roof"]
+[ext_resource type="ShaderMaterial" path="res://assets/materials/distant_stone.tres" id="3_stone"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_building"]
 size = Vector3(16, 32, 14)
@@ -47,7 +48,7 @@ material_override = ExtResource("2_roof")
 [node name="Chimney" type="MeshInstance3D" parent="."]
 position = Vector3(-4.3, 35.7, -3.2)
 mesh = SubResource("BoxMesh_chimney")
-material_override = ExtResource("1_wall")
+material_override = ExtResource("3_stone")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 position = Vector3(0, 16, 0)
