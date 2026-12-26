@@ -4,7 +4,9 @@
 - Repository: https://github.com/Junepo9/Walls-of-freedoms
 - Branch: `main`
 - Baseline version: `0.1.4`
-- Baseline commit: `a2698952ee57ff8f4e6a645c58b74668497ef963`
+- Baseline code commit: `a2698952ee57ff8f4e6a645c58b74668497ef963`
+- Bootstrap documentation commits: `964b56375474a711e237859c93148ea93821362f` (PROJECT_RULES.md) and `b8bbe51ce08adc7fb80b5c0382b96b62c513a8a9` (DEV_STATE.md).
+- Bootstrap Android workflow #83 passed on `b8bbe51ce08adc7fb80b5c0382b96b62c513a8a9`: https://github.com/Junepo9/Walls-of-freedoms/actions/runs/51945392921. This was a docs-only baseline APK build, not a Phase 1A.4 build.
 - Engine: Godot 4.8; Android target; Compatibility renderer.
 - Completed: Phase 0 foundation and Phase 1A blockout/control/character progression through Phase 1A.3.
 
@@ -22,7 +24,7 @@ Replace the blocky procedural cadet visual with an original, slim anime-style ri
 Required appearance: brown short jacket, white trousers, dark boots, dark hair, compact hip/thigh equipment boxes and twin canisters. No franchise marks or copied character design. Target approximately 1.75 m with feet at y=0. Target 8k–15k triangles and conservative materials/draw calls for Huawei Enjoy 9S.
 
 ## Asset pipeline status
-- Not started. The Image-to-3D, Remesher, and Rigging tools are interactive local-file editors. The remesher consumes a triangulated OBJ; rigging consumes an unrigged humanoid GLB in T/A-pose and exports a rigged GLB.
+- Blocked before model generation. Image-to-3D, Remesher, and Rigging editors were opened; they are interactive local-file editors. The reference-image generation attempt was blocked because the connected Scenario Free team requires a payment method to unlock its included Creative Units (no generation was charged). The remesher consumes a triangulated OBJ; rigging consumes an unrigged humanoid GLB in T/A-pose and exports a rigged GLB.
 - No generated reference image, GLB, OBJ, rigged model, triangle-count report, or animation mapping has been committed or verified yet.
 - Integration must wait for the actual exported rigged GLB. Do not substitute a guessed URL or claim pipeline completion.
 - Once the model is supplied, verify its axis/scale/origin, skeleton names and joint placement, skin weights, material count, triangle count, and animation clips/test animation. Preserve procedural gait if clips are absent, by mapping the existing gait to imported skeleton bones only after validating bone names and transforms.
