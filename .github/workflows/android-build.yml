@@ -127,18 +127,18 @@ jobs:
           export GODOT_ANDROID_KEYSTORE_DEBUG_PATH="$HOME/.android/debug.keystore"
           export GODOT_ANDROID_KEYSTORE_DEBUG_USER="androiddebugkey"
           export GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD="android"
-          godot --headless --path . --export-debug "Android" build/walls-of-freedom-debug.apk
-          test -s build/walls-of-freedom-debug.apk
-          unzip -t build/walls-of-freedom-debug.apk
-          echo "APK_SIZE_BYTES=$(stat -c '%s' build/walls-of-freedom-debug.apk)" >> "$GITHUB_OUTPUT"
-          ls -lh build/walls-of-freedom-debug.apk
-          sha256sum build/walls-of-freedom-debug.apk
+          godot --headless --path . --export-debug "Android" build/walls-of-freedom-v0.1.0.apk
+          test -s build/walls-of-freedom-v0.1.0.apk
+          unzip -t build/walls-of-freedom-v0.1.0.apk
+          echo "APK_SIZE_BYTES=$(stat -c '%s' build/walls-of-freedom-v0.1.0.apk)" >> "$GITHUB_OUTPUT"
+          ls -lh build/walls-of-freedom-v0.1.0.apk
+          sha256sum build/walls-of-freedom-v0.1.0.apk
 
       - name: Upload Android APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: walls-of-freedom-debug-apk
-          path: build/walls-of-freedom-debug.apk
+          name: walls-of-freedom-v0.1.0-apk
+          path: build/walls-of-freedom-v0.1.0.apk
           if-no-files-found: error
           retention-days: 30
 
@@ -147,6 +147,6 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           name: Walls of Freedom ${{ github.ref_name }}
-          files: build/walls-of-freedom-debug.apk
+          files: build/walls-of-freedom-v0.1.0.apk
           fail_on_unmatched_files: true
           generate_release_notes: true
