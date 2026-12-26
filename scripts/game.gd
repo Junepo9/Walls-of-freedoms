@@ -146,15 +146,19 @@ func _setup_camera() -> void:
 
 	var spring_arm := SpringArm3D.new()
 	spring_arm.name = "SpringArm3D"
-	spring_arm.spring_length = 7.4
-	spring_arm.margin = 0.25
+	spring_arm.spring_length = 6.4
+	spring_arm.margin = 0.35
 	spring_arm.collision_mask = 1
+	var camera_sweep := SphereShape3D.new()
+	camera_sweep.radius = 0.28
+	spring_arm.shape = camera_sweep
 	_camera_pivot.add_child(spring_arm)
 
 	var camera := Camera3D.new()
 	camera.name = "FollowCamera"
 	camera.current = true
 	camera.fov = 68.0
+	camera.near = 0.08
 	spring_arm.add_child(camera)
 
 	_player.call("configure_camera", _camera_pivot)
