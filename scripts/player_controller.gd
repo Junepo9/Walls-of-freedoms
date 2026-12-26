@@ -21,6 +21,7 @@ var _mouse_orbit: bool = false
 var _mouse_joystick: bool = false
 var _jump_requested: bool = false
 var _visual: Node3D
+var _is_running: bool = false
 
 
 func _ready() -> void:
@@ -111,6 +112,7 @@ func _physics_process(delta: float) -> void:
 		move_direction = move_direction.normalized()
 
 	var running := _joystick_direction.length() >= run_threshold or Input.is_key_pressed(KEY_SHIFT)
+	_is_running = running and move_direction.length_squared() > 0.001
 	var target_speed := run_speed if running else walk_speed
 	var target_velocity := move_direction * target_speed
 	var horizontal_velocity := Vector3(velocity.x, 0.0, velocity.z)
@@ -153,7 +155,7 @@ func _process(delta: float) -> void:
 	if _spring_arm != null:
 		_spring_arm.rotation.x = _camera_pitch
 	if _follow_camera != null:
-		var target_fov := 75.0 if _visual != null and _visual.get("is_running") else 68.0
+		var target_fov := 75.0 if _is_running else 68.0
 		_follow_camera.fov = lerpf(_follow_camera.fov, target_fov, 1.0 - exp(-5.0 * delta))
 
 
