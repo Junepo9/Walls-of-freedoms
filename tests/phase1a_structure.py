@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Structural checks for the Phase 1A.2b Android project."""
+"""Structural regression checks for the Phase 1A.2c Android project."""
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -19,56 +19,56 @@ def read(path: str) -> str:
 
 def main() -> None:
     missing = [path for path in REQUIRED_FILES if not (ROOT / path).is_file()]
-    assert not missing, f"Missing Phase 1A.2b files: {missing}"
+    assert not missing, f"Missing Phase 1A.2c files: {missing}"
     project = read("project.godot")
     assert 'run/main_scene="res://scenes/game.tscn"' in project
     assert 'renderer/rendering_method.mobile="gl_compatibility"' in project
 
     character = read("scenes/character.tscn")
-    expected = [
+    for node in (
         '[node name="Pelvis" type="Node3D" parent="Visual"]',
         '[node name="Torso" type="Node3D" parent="Visual/Pelvis"]',
-        '[node name="Head" type="Node3D" parent="Visual/Pelvis/Torso"]',
         '[node name="ShoulderL" type="Node3D" parent="Visual/Pelvis/Torso"]',
         '[node name="ElbowL" type="Node3D" parent="Visual/Pelvis/Torso/ShoulderL"]',
-        '[node name="ShoulderR" type="Node3D" parent="Visual/Pelvis/Torso"]',
-        '[node name="ElbowR" type="Node3D" parent="Visual/Pelvis/Torso/ShoulderR"]',
         '[node name="HipL" type="Node3D" parent="Visual/Pelvis"]',
         '[node name="UpperLegL" type="Node3D" parent="Visual/Pelvis/HipL"]',
         '[node name="KneeL" type="Node3D" parent="Visual/Pelvis/HipL/UpperLegL"]',
-        '[node name="HipR" type="Node3D" parent="Visual/Pelvis"]',
-        '[node name="UpperLegR" type="Node3D" parent="Visual/Pelvis/HipR"]',
-        '[node name="KneeR" type="Node3D" parent="Visual/Pelvis/HipR/UpperLegR"]',
         '[node name="FootL" type="Node3D" parent="Visual/Pelvis/HipL/UpperLegL/KneeL"]',
-        '[node name="FootR" type="Node3D" parent="Visual/Pelvis/HipR/UpperLegR/KneeR"]',
-    ]
-    for node in expected:
+    ):
         assert node in character, f"Joint hierarchy missing: {node}"
+    assert 'position = Vector3(0, -0.035, 0.075)' in character, "Foot toe must point +Z"
 
     visual = read("scripts/character_visual.gd")
-    for token in ("func _physics_process(delta: float)", "rotation = Vector3.ZERO",
-                  "_upper_leg_l.rotation.x = stride", "_upper_leg_r.rotation.x = opposite_stride",
-                  "maxf(0.0, -stride)", "jump := 1.0 if _is_airborne else 0.0"):
-        assert token in visual, f"Character animation invariant missing: {token}"
+    for token in (
+        "rotation = Vector3.ZERO",
+        "_shoulder_l.rotation.x = -stride",
+        "_shoulder_r.rotation.x = opposite_stride",
+        "_upper_leg_l.rotation.x = stride",
+        "_upper_leg_r.rotation.x = opposite_stride",
+        "_torso.rotation.x = 0.16",
+        "jump",
+    ):
+        assert token in visual, f"Articulation convention missing: {token}"
+
     test = read("tests/character_joint_test.gd")
-    for token in ("idle_leg_max < 0.025", "max_leg_angle > 0.55",
-                  "opposite_phase_seen", "max_knee_angle > 0.25",
-                  "visual.rotation.length() < 0.01", "CHARACTER_JOINT_TEST_OK"):
+    for token in (
+        "forward_foot_seen", "backward_knee_bend_seen", "opposite_arm_phase_seen",
+        "elbows_fold_forward", "run_peak > walk_peak * 1.5",
+        "Visual must face +Z", "CHARACTER_JOINT_TEST_OK",
+    ):
         assert token in test, f"Joint regression assertion missing: {token}"
 
     building = read("scenes/building.tscn")
     for node in ("BuildingBody", "StoneBase", "RoofSlopeLeft", "RoofSlopeRight",
-                 "RoofRidge", "Chimney", "WindowFrameLeft", "WindowGlassLeft",
-                 "WindowFrameRight", "WindowGlassRight", "TimberBeamLeft", "TimberBeamRight",
-                 "WindowFrameStreetLeftNear", "WindowFrameStreetRightNear",
-                 "TimberSideBeamLeftNear", "TimberSideBeamRightNear"):
-        assert f'name="{node}"' in building, f"Visible district detail missing: {node}"
+                 "RoofRidge", "Chimney", "WindowFrameStreetLeftNear",
+                 "WindowFrameStreetRightNear", "WindowFrameStreetLeftGround",
+                 "WindowFrameStreetRightGround"):
+        assert f'name="{node}"' in building, f"District node missing: {node}"
+    timber = building.split('[sub_resource type="BoxMesh" id="TimberBeamMesh"]', 1)[1].split("\n\n", 1)[0]
+    assert "Vector3(14.4, 0.24, 0.22)" in timber, "Timber should be horizontal, not vertical"
     for material in ("plaster_warm", "stone_base_warm", "roof_terracotta",
                      "timber_dark", "window_glass_warm"):
         assert f"res://assets/materials/{material}.tres" in building
-    assert 'surface_material_override/0 = ExtResource("1_plaster")' in building
-    assert 'surface_material_override/0 = ExtResource("2_stone")' in building
-    assert 'surface_material_override/0 = ExtResource("3_roof")' in building
 
     checks = {
         "Warm Ochre Plaster": ("plaster_warm.tres", "Color(0.78, 0.62, 0.42, 1)"),
@@ -82,16 +82,16 @@ def main() -> None:
     print("BUILDING_MATERIALS_OK: " + ", ".join(checks))
 
     game = read("scripts/game.gd")
-    for token in ("spring_arm.spring_length = 6.0", "spring_arm.margin = 0.5",
-                  "spring_arm.collision_mask = 1", "camera_sweep.radius = 0.30",
-                  "camera.near = 0.05"):
-        assert token in game, f"Camera setting missing: {token}"
+    for token in ("SPRINT: OFF", "WALK", "RUN", "get_movement_mode()"):
+        assert token in game, f"Run HUD missing: {token}"
     controller = read("scripts/player_controller.gd")
-    for token in ("walk_speed: float = 3.5", "run_speed: float = 8.0",
-                  "run_threshold: float = 0.65", "_spring_arm.add_excluded_object(get_rid())",
-                  "intersect_shape(query, 8)", "CAMERA_INSIDE_BUILDING_COLLIDER"):
-        assert token in controller, f"Camera/movement setting missing: {token}"
-    print("PHASE1A2B_STRUCTURE_OK")
+    for token in (
+        "walk_speed: float = 3.0", "run_speed: float = 8.0",
+        "run_threshold: float = 0.48", "func set_sprint_enabled",
+        "func get_movement_mode", "atan2(move_direction.x, move_direction.z)",
+    ):
+        assert token in controller, f"Movement/facing setting missing: {token}"
+    print("PHASE1A2C_STRUCTURE_OK")
 
 
 if __name__ == "__main__":

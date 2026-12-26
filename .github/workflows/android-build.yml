@@ -101,9 +101,6 @@ jobs:
         shell: bash
         run: godot --headless --path . --import
 
-      - name: Validate Phase 1A.2b structure and material assignments
-        run: python3 tests/phase1a_structure.py
-
       - name: Run articulated character physics regression test
         shell: bash
         run: |
@@ -114,6 +111,9 @@ jobs:
             exit 1
           fi
           grep -q "CHARACTER_JOINT_TEST_OK" character_joint.log
+
+      - name: Validate Phase 1A.2b structure and material assignments
+        run: python3 tests/phase1a_structure.py
 
       - name: Run Phase 1A.2b headless scene smoke test
         shell: bash
