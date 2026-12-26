@@ -21,6 +21,7 @@ REQUIRED_FILES = [
     "assets/materials/gear.tres",
     "assets/materials/building_wall.tres",
     "assets/materials/building_roof.tres",
+    "assets/materials/distant_stone.tres",
     "assets/materials/ground.tres",
 ]
 
@@ -50,6 +51,8 @@ def main() -> None:
     building = read("scenes/building.tscn")
     assert '[node name="Building" type="StaticBody3D"' in building
     assert '"anchorable"' in building
+    for roof_part in ("RoofSlopeLeft", "RoofSlopeRight", "RoofRidge", "Chimney"):
+        assert f'name="{roof_part}"' in building, f"Building detail missing: {roof_part}"
 
     game = read("scenes/game.tscn")
     assert 'path="res://scripts/game.gd"' in game
@@ -61,9 +64,20 @@ def main() -> None:
     for token in ("move_and_slide()", "SpringArm3D", "request_jump", "InputEventScreenDrag"):
         assert token in controller, f"Controller behavior missing: {token}"
 
+    assert "walk_speed: float = 3.5" in controller
+    assert "run_speed: float = 8.0" in controller
+    assert "run_threshold: float = 0.65" in controller
+    assert "deg_to_rad(-45.0)" in controller and "deg_to_rad(75.0)" in controller
+    assert "set_motion_state" in controller
+    assert "set_motion_state" in read("scripts/character_visual.gd")
+    for limb in ("$UpperArmL", "$UpperArmR", "$ThighL", "$ThighR", "$ShinL", "$ShinR"):
+        assert limb in read("scripts/character_visual.gd"), f"Animation path missing: {limb}"
+    assert "is_running" in read("scripts/character_visual.gd")
+
     toon = read("shaders/toon.gdshader")
     outline = read("shaders/outline.gdshader")
     assert "diffuse_toon" in toon and "specular_disabled" in toon
+    assert "stone_base" in toon and "timber_beams" in toon and "roof_tiles" in toon
     assert "cull_front" in outline and "VERTEX += NORMAL" in outline
 
     print("PHASE1A_STRUCTURE_OK")
