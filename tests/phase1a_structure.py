@@ -51,6 +51,8 @@ def main() -> None:
     building = read("scenes/building.tscn")
     assert '[node name="Building" type="StaticBody3D"' in building
     assert '"anchorable"' in building
+    assert "size = Vector3(18.0, 37.0, 16.5)" in building
+    assert "position = Vector3(0, 18.5, 0)" in building
     for roof_part in ("RoofSlopeLeft", "RoofSlopeRight", "RoofRidge", "Chimney"):
         assert f'name="{roof_part}"' in building, f"Building detail missing: {roof_part}"
 
@@ -59,6 +61,9 @@ def main() -> None:
     game_script = read("scripts/game.gd")
     assert "PHASE1A_OK" in game_script
     assert "range(5)" in game_script
+    assert "spring_arm.shape = camera_sweep" in game_script
+    assert "camera_sweep.radius = 0.28" in game_script
+    assert "spring_arm.spring_length = 6.4" in game_script
 
     controller = read("scripts/player_controller.gd")
     for token in ("move_and_slide()", "SpringArm3D", "request_jump", "InputEventScreenDrag"):
