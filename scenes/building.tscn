@@ -1,0 +1,31 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="ShaderMaterial" path="res://assets/materials/building_wall.tres" id="1_wall"]
+[ext_resource type="ShaderMaterial" path="res://assets/materials/building_roof.tres" id="2_roof"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_building"]
+size = Vector3(16, 32, 14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_building_body"]
+size = Vector3(16, 32, 14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_roof_cap"]
+size = Vector3(17.2, 0.9, 15.2)
+
+[node name="Building" type="StaticBody3D" groups=["anchorable"]]
+collision_layer = 1
+collision_mask = 1
+
+[node name="BuildingBody" type="MeshInstance3D" parent="."]
+position = Vector3(0, 16, 0)
+mesh = SubResource("BoxMesh_building_body")
+material_override = ExtResource("1_wall")
+
+[node name="RoofCap" type="MeshInstance3D" parent="."]
+position = Vector3(0, 32.45, 0)
+mesh = SubResource("BoxMesh_roof_cap")
+material_override = ExtResource("2_roof")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 16, 0)
+shape = SubResource("BoxShape3D_building")
