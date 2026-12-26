@@ -5,7 +5,7 @@
 [ext_resource type="ShaderMaterial" path="res://assets/materials/distant_stone.tres" id="3_stone"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_building"]
-size = Vector3(16, 32, 14)
+size = Vector3(18.0, 37.0, 16.5)
 
 [sub_resource type="BoxMesh" id="BoxMesh_building_body"]
 size = Vector3(16, 32, 14)
@@ -51,5 +51,5 @@ mesh = SubResource("BoxMesh_chimney")
 material_override = ExtResource("3_stone")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-position = Vector3(0, 16, 0)
+position = Vector3(0, 18.5, 0)
 shape = SubResource("BoxShape3D_building")
