@@ -6,10 +6,14 @@
 [resource]
 shader = ExtResource("1_toon")
 next_pass = ExtResource("2_outline")
-shader_parameter/base_color = Color(0.54, 0.55, 0.51, 1)
-shader_parameter/rim_strength = 0.08
-shader_parameter/rim_color = Color(0.74, 0.78, 0.77, 1)
+shader_parameter/base_color = Color(0.68, 0.51, 0.32, 1)
+shader_parameter/rim_strength = 0.045
+shader_parameter/rim_color = Color(0.91, 0.78, 0.57, 1)
 shader_parameter/window_pattern = true
-shader_parameter/window_color = Color(0.16, 0.21, 0.25, 1)
-shader_parameter/window_columns = 5.0
-shader_parameter/window_rows = 9.0
+shader_parameter/window_color = Color(0.13, 0.16, 0.18, 1)
+shader_parameter/window_columns = 4.0
+shader_parameter/window_rows = 8.0
+shader_parameter/stone_base = true
+shader_parameter/stone_color = Color(0.31, 0.25, 0.19, 1)
+shader_parameter/timber_beams = true
+shader_parameter/timber_color = Color(0.29, 0.17, 0.095, 1)
