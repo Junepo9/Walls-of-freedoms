@@ -2,6 +2,26 @@
 
 All notable changes to this project are documented here.
 
+## [0.1.2] - 2026-12-26
+
+### Character rig and animation
+- Rebuilt the original procedural cadet as a real joint-pivot hierarchy: pelvis, torso, head, shoulders, elbows, hands, hips, upper legs, knees, lower legs, and feet.
+- Offset limb meshes below their pivots so rotations articulate around shoulders, elbows, hips, and knees.
+- Moved gait animation into physics processing: planted idle, alternating walk/run limbs, bent run elbows, knee lift, pelvis bob, torso-only lean, and tucked jump pose.
+- Kept the Visual root at zero rotation and added a GDScript physics regression test for idle stability, opposite upper-leg stride, knee bending, and root-wobble rejection.
+- No paid asset downloads or cloud-generated model dependencies.
+
+### Camera and district visuals
+- Set SpringArm3D to a 6.0 m swept camera, 0.5 m margin, collision mask 1, player RID exclusion, and a 0.05 m camera near plane.
+- Added a camera-overlap debug query that warns if the camera enters an anchorable building collider.
+- Replaced shader-only building surfaces with direct StandardMaterial3D assignments: warm ochre plaster, dark stone base, terracotta roof, dark timber, and warm dark window glass.
+- Added visible stone plinths, timber facade beams, paired arched windows, pitched roof slopes, ridge caps, and chimneys.
+- Added CI checks for joint hierarchy, articulation physics, building material names/colors/assignments, and camera collision settings.
+
+### Performance and scope
+- Retained Godot 4.8, Android Compatibility renderer, original low-poly procedural meshes, and existing walk/run speeds (3.5 / 8.0 m/s).
+- No external binary assets, paid services, weapons, combat, or enemies.
+
 ## [0.1.1] - 2026-12-26
 
 ### Fixed
@@ -28,7 +48,7 @@ All notable changes to this project are documented here.
 
 ### Performance and scope
 - Compatibility renderer, 1280×720 landscape layout, one shadowless directional light, low-density fog, and batched distant towers.
-- All 3D art is procedural and uses original primitive geometry; no external binary art assets are required.
+- All 3D art is procedural and uses original primitive meshes; no external binary art assets are required.
 - Walking and jumping only. No grappling, equipment mechanics, combat, or enemies.
 
 ## [0.0.2] - 2026-12-26
@@ -36,11 +56,11 @@ All notable changes to this project are documented here.
 ### Changed
 - Renamed the app identity to Walls of Freedom.
 - Added the unofficial, non-commercial fan-project disclaimer to the README and start screen.
-- Updated project links to the renamed `Walls-of-freedoms` repository URL.
+- Updated project links to the renamed Walls-of-freedoms repository URL.
 - Added the Android APK build workflow.
 
 ### Scope
-- Phase 0 foundation, with no gameplay systems or franchise-specific content.
+- Phase 0 foundation, with no gameplay systems or game content.
 
 ## [0.0.1] - 2026-12-26
 
