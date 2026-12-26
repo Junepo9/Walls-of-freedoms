@@ -22,6 +22,7 @@ var _mouse_joystick: bool = false
 var _jump_requested: bool = false
 var _visual: Node3D
 var _is_running: bool = false
+var _camera_debug_timer: float = 0.0
 
 
 func _ready() -> void:
@@ -33,6 +34,7 @@ func configure_camera(pivot: Node3D) -> void:
 	_camera_pivot = pivot
 	_spring_arm = pivot.get_node("SpringArm3D") as SpringArm3D
 	_follow_camera = _spring_arm.get_node("FollowCamera") as Camera3D
+	_spring_arm.add_excluded_object(get_rid())
 
 
 func request_jump() -> void:
@@ -157,6 +159,7 @@ func _process(delta: float) -> void:
 	if _follow_camera != null:
 		var target_fov := 75.0 if _is_running else 68.0
 		_follow_camera.fov = lerpf(_follow_camera.fov, target_fov, 1.0 - exp(-5.0 * delta))
+		_debug_camera_clearance(delta)
 
 
 func _read_movement_input() -> Vector2:
@@ -191,3 +194,24 @@ func _apply_orbit(relative_motion: Vector2) -> void:
 		deg_to_rad(-45.0),
 		deg_to_rad(75.0)
 	)
+
+
+func _debug_camera_clearance(delta: float) -> void:
+	_camera_debug_timer -= delta
+	if _camera_debug_timer > 0.0 or _follow_camera == null:
+		return
+	_camera_debug_timer = 0.75
+	var sphere := SphereShape3D.new()
+	sphere.radius = 0.16
+	var query := PhysicsShapeQueryParameters3D.new()
+	query.shape = sphere
+	query.transform = Transform3D(Basis.IDENTITY, _follow_camera.global_position)
+	query.collision_mask = 1
+	query.collide_with_bodies = true
+	query.exclude = [get_rid()]
+	var overlaps := get_world_3d().direct_space_state.intersect_shape(query, 8)
+	for overlap in overlaps:
+		var collider := overlap.get("collider") as Node
+		if collider != null and collider.is_in_group("anchorable"):
+			push_warning("CAMERA_INSIDE_BUILDING_COLLIDER: %s" % collider.name)
+			return
