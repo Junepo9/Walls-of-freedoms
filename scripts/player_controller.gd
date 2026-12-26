@@ -1,0 +1,167 @@
+extends CharacterBody3D
+
+@export var walk_speed: float = 4.2
+@export var run_speed: float = 6.3
+@export var jump_velocity: float = 5.2
+@export var gravity_strength: float = 18.0
+@export var acceleration: float = 16.0
+@export var orbit_sensitivity: float = 0.0042
+
+var _camera_pivot: Node3D
+var _spring_arm: SpringArm3D
+var _camera_yaw: float = 0.0
+var _camera_pitch: float = 0.23
+var _joystick_direction: Vector2 = Vector2.ZERO
+var _joystick_finger: int = -1
+var _orbit_finger: int = -1
+var _mouse_orbit: bool = false
+var _mouse_joystick: bool = false
+var _jump_requested: bool = false
+var _visual: Node3D
+
+
+func _ready() -> void:
+	_visual = get_node("Visual") as Node3D
+
+
+func configure_camera(pivot: Node3D) -> void:
+	_camera_pivot = pivot
+	_spring_arm = pivot.get_node("SpringArm3D") as SpringArm3D
+
+
+func request_jump() -> void:
+	_jump_requested = true
+
+
+func get_joystick_direction() -> Vector2:
+	return _joystick_direction
+
+
+func _input(event: InputEvent) -> void:
+	var viewport_size := get_viewport().get_visible_rect().size
+	var jump_area := Rect2(
+		Vector2(viewport_size.x - 192.0, viewport_size.y - 132.0),
+		Vector2(192.0, 132.0)
+	)
+
+	if event is InputEventScreenTouch:
+		var touch := event as InputEventScreenTouch
+		if touch.pressed:
+			if jump_area.has_point(touch.position):
+				return
+			if (
+				touch.position.x < viewport_size.x * 0.47
+				and touch.position.y > viewport_size.y * 0.52
+				and touch.position.distance_to(_joystick_center(viewport_size)) < 180.0
+			):
+				_joystick_finger = touch.index
+				_update_joystick(touch.position, viewport_size)
+			elif touch.position.x > viewport_size.x * 0.50:
+				_orbit_finger = touch.index
+		else:
+			if touch.index == _joystick_finger:
+				_joystick_finger = -1
+				_joystick_direction = Vector2.ZERO
+			if touch.index == _orbit_finger:
+				_orbit_finger = -1
+
+	elif event is InputEventScreenDrag:
+		var drag := event as InputEventScreenDrag
+		if drag.index == _joystick_finger:
+			_update_joystick(drag.position, viewport_size)
+		elif drag.index == _orbit_finger:
+			_apply_orbit(drag.relative)
+
+	elif event is InputEventMouseButton:
+		var mouse_button := event as InputEventMouseButton
+		if mouse_button.button_index == MOUSE_BUTTON_RIGHT:
+			_mouse_orbit = mouse_button.pressed
+		elif mouse_button.button_index == MOUSE_BUTTON_LEFT:
+			if mouse_button.pressed and mouse_button.position.distance_to(_joystick_center(viewport_size)) < 180.0:
+				_mouse_joystick = true
+				_update_joystick(mouse_button.position, viewport_size)
+			elif not mouse_button.pressed:
+				_mouse_joystick = false
+				_joystick_direction = Vector2.ZERO
+
+	elif event is InputEventMouseMotion:
+		var mouse_motion := event as InputEventMouseMotion
+		if _mouse_orbit:
+			_apply_orbit(mouse_motion.relative)
+		elif _mouse_joystick:
+			_update_joystick(mouse_motion.position, viewport_size)
+
+
+func _physics_process(delta: float) -> void:
+	var input_vector := _read_movement_input()
+	var forward := Vector3(-sin(_camera_yaw), 0.0, -cos(_camera_yaw))
+	var right := Vector3(cos(_camera_yaw), 0.0, -sin(_camera_yaw))
+	var move_direction := right * input_vector.x + forward * -input_vector.y
+	if move_direction.length_squared() > 1.0:
+		move_direction = move_direction.normalized()
+
+	var horizontal_velocity := Vector3(velocity.x, 0.0, velocity.z)
+	var running := _joystick_direction.length() > 0.78 or Input.is_key_pressed(KEY_SHIFT)
+	var target_speed := run_speed if running else walk_speed
+	var target_velocity := move_direction * target_speed
+	horizontal_velocity = horizontal_velocity.move_toward(target_velocity, acceleration * delta)
+	velocity.x = horizontal_velocity.x
+	velocity.z = horizontal_velocity.z
+
+	if not is_on_floor():
+		velocity.y -= gravity_strength * delta
+	elif velocity.y < 0.0:
+		velocity.y = 0.0
+
+	if _jump_requested and is_on_floor():
+		velocity.y = jump_velocity
+	_jump_requested = false
+
+	if move_direction.length_squared() > 0.001:
+		var target_yaw := atan2(-move_direction.x, -move_direction.z)
+		rotation.y = lerp_angle(rotation.y, target_yaw, minf(1.0, delta * 12.0))
+
+	move_and_slide()
+	var horizontal_speed := Vector2(velocity.x, velocity.z).length()
+	_visual.call("set_motion_intensity", clampf(horizontal_speed / run_speed, 0.0, 1.0))
+
+
+func _process(delta: float) -> void:
+	if _camera_pivot == null:
+		return
+	var target_position := global_position + Vector3.UP * 1.38
+	var blend := 1.0 - exp(-8.0 * delta)
+	_camera_pivot.global_position = _camera_pivot.global_position.lerp(target_position, blend)
+	_camera_pivot.rotation.y = _camera_yaw
+	if _spring_arm != null:
+		_spring_arm.rotation.x = _camera_pitch
+
+
+func _read_movement_input() -> Vector2:
+	var keyboard := Vector2.ZERO
+	if Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT):
+		keyboard.x -= 1.0
+	if Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT):
+		keyboard.x += 1.0
+	if Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP):
+		keyboard.y -= 1.0
+	if Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN):
+		keyboard.y += 1.0
+
+	if _joystick_direction.length() > 0.08:
+		return _joystick_direction
+	return keyboard.limit_length(1.0)
+
+
+func _joystick_center(viewport_size: Vector2) -> Vector2:
+	return Vector2(104.0, viewport_size.y - 104.0)
+
+
+func _update_joystick(position: Vector2, viewport_size: Vector2) -> void:
+	var radius := 68.0
+	_joystick_direction = ((position - _joystick_center(viewport_size)) / radius).limit_length(1.0)
+
+
+func _apply_orbit(relative_motion: Vector2) -> void:
+	_camera_yaw -= relative_motion.x * orbit_sensitivity
+	_camera_pitch = clampf(_camera_pitch - relative_motion.y * orbit_sensitivity * 0.78, 0.08, 0.82)
