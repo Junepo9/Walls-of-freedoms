@@ -13,6 +13,7 @@ func _run_test() -> void:
 	await process_frame
 	character.set_physics_process(false)
 	var visual := character.get_node("Visual") as Node3D
+	var pelvis := visual.get_node("Pelvis") as Node3D
 	var upper_l := visual.get_node("Pelvis/HipL/UpperLegL") as Node3D
 	var upper_r := visual.get_node("Pelvis/HipR/UpperLegR") as Node3D
 	var knee_l := visual.get_node("Pelvis/HipL/UpperLegL/KneeL") as Node3D
@@ -30,17 +31,20 @@ func _run_test() -> void:
 	visual.call("set_motion_state", 1.0, true, false)
 	var max_leg_angle := 0.0
 	var max_knee_angle := 0.0
+	var max_pelvis_bob := 0.0
 	var opposite_phase_seen := false
 	for _frame in range(48):
 		await physics_frame
 		max_leg_angle = maxf(max_leg_angle, maxf(absf(upper_l.rotation.x), absf(upper_r.rotation.x)))
 		max_knee_angle = maxf(max_knee_angle, maxf(absf(knee_l.rotation.x), absf(knee_r.rotation.x)))
+		max_pelvis_bob = maxf(max_pelvis_bob, absf(pelvis.position.y - 0.99))
 		if absf(upper_l.rotation.x) > 0.25 and absf(upper_r.rotation.x) > 0.25 and upper_l.rotation.x * upper_r.rotation.x < 0.0:
 			opposite_phase_seen = true
 		_expect(visual.rotation.length() < 0.01, "Visual root rotation must remain zero during run")
 	_expect(max_leg_angle > 0.55, "Running upper-leg pivots must have a strong stride")
 	_expect(opposite_phase_seen, "Running upper legs must swing with opposite signs")
 	_expect(max_knee_angle > 0.25, "Running lower-leg knees must bend")
+	_expect(max_pelvis_bob > 0.05, "Running gait must produce a visible pelvis bob")
 
 	visual.call("set_motion_state", 0.0, false, true)
 	for _frame in range(4):
