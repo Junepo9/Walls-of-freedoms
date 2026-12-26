@@ -104,6 +104,21 @@ jobs:
           set -euo pipefail
           godot --headless --path . --import
 
+      - name: Validate Phase 1A project structure
+        shell: bash
+        run: python3 tests/phase1a_structure.py
+
+      - name: Run Phase 1A headless scene smoke test
+        shell: bash
+        run: |
+          set -euo pipefail
+          godot --headless --path . --quit-after 3 2>&1 | tee phase1a.log
+          if grep -q "SCRIPT ERROR" phase1a.log; then
+            echo "::error::GDScript error detected in Phase 1A scene startup"
+            exit 1
+          fi
+          grep -q "PHASE1A_OK" phase1a.log
+
       - name: Export Android debug APK
         shell: bash
         run: |
