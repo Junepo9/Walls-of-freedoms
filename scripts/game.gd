@@ -4,6 +4,7 @@ const CHARACTER_SCENE: PackedScene = preload("res://scenes/character.tscn")
 const BUILDING_SCENE: PackedScene = preload("res://scenes/building.tscn")
 const GROUND_MATERIAL: ShaderMaterial = preload("res://assets/materials/ground.tres")
 const ROOF_MATERIAL: ShaderMaterial = preload("res://assets/materials/building_roof.tres")
+const DISTANT_STONE_MATERIAL: ShaderMaterial = preload("res://assets/materials/distant_stone.tres")
 
 var _player: CharacterBody3D
 var _camera_pivot: Node3D
@@ -118,7 +119,7 @@ func _build_background_silhouette() -> void:
 	var skyline := MultiMeshInstance3D.new()
 	skyline.name = "DistantTowerSilhouette"
 	skyline.multimesh = multimesh
-	skyline.material_override = ROOF_MATERIAL
+	skyline.material_override = DISTANT_STONE_MATERIAL
 	add_child(skyline)
 
 	var far_wall_mesh := BoxMesh.new()
@@ -127,7 +128,7 @@ func _build_background_silhouette() -> void:
 	far_wall.name = "DistantWallSilhouette"
 	far_wall.position = Vector3(0.0, 11.0, -112.0)
 	far_wall.mesh = far_wall_mesh
-	far_wall.material_override = ROOF_MATERIAL
+	far_wall.material_override = DISTANT_STONE_MATERIAL
 	add_child(far_wall)
 
 
@@ -171,7 +172,7 @@ func _setup_touch_hud() -> void:
 
 	var hint := Label.new()
 	hint.name = "MovementHint"
-	hint.text = "Phase 1A — Walk around\nLeft: move  •  Right: orbit  •  Full tilt: run"
+	hint.text = "Phase 1A.1 — District walk\nLeft: walk / full tilt: run  •  Right: orbit up and down"
 	hint.position = Vector2(26.0, 20.0)
 	hint.size = Vector2(620.0, 64.0)
 	hint.add_theme_color_override("font_color", Color(0.93, 0.95, 0.97, 0.94))
