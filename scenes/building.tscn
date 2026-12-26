@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="ShaderMaterial" path="res://assets/materials/building_wall.tres" id="1_wall"]
 [ext_resource type="ShaderMaterial" path="res://assets/materials/building_roof.tres" id="2_roof"]
@@ -9,8 +9,14 @@ size = Vector3(16, 32, 14)
 [sub_resource type="BoxMesh" id="BoxMesh_building_body"]
 size = Vector3(16, 32, 14)
 
-[sub_resource type="BoxMesh" id="BoxMesh_roof_cap"]
-size = Vector3(17.2, 0.9, 15.2)
+[sub_resource type="BoxMesh" id="BoxMesh_roof_slope"]
+size = Vector3(9.4, 0.62, 15.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_chimney"]
+size = Vector3(1.0, 3.8, 1.0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_roof_ridge"]
+size = Vector3(0.42, 0.48, 16.0)
 
 [node name="Building" type="StaticBody3D" groups=["anchorable"]]
 collision_layer = 1
@@ -21,10 +27,27 @@ position = Vector3(0, 16, 0)
 mesh = SubResource("BoxMesh_building_body")
 material_override = ExtResource("1_wall")
 
-[node name="RoofCap" type="MeshInstance3D" parent="."]
-position = Vector3(0, 32.45, 0)
-mesh = SubResource("BoxMesh_roof_cap")
+[node name="RoofSlopeLeft" type="MeshInstance3D" parent="."]
+position = Vector3(-4.25, 34.25, 0)
+rotation = Vector3(0, 0, -0.49)
+mesh = SubResource("BoxMesh_roof_slope")
 material_override = ExtResource("2_roof")
+
+[node name="RoofSlopeRight" type="MeshInstance3D" parent="."]
+position = Vector3(4.25, 34.25, 0)
+rotation = Vector3(0, 0, 0.49)
+mesh = SubResource("BoxMesh_roof_slope")
+material_override = ExtResource("2_roof")
+
+[node name="RoofRidge" type="MeshInstance3D" parent="."]
+position = Vector3(0, 36.55, 0)
+mesh = SubResource("BoxMesh_roof_ridge")
+material_override = ExtResource("2_roof")
+
+[node name="Chimney" type="MeshInstance3D" parent="."]
+position = Vector3(-4.3, 37.3, -3.2)
+mesh = SubResource("BoxMesh_chimney")
+material_override = ExtResource("1_wall")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 position = Vector3(0, 16, 0)
