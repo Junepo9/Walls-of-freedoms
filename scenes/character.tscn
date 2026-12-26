@@ -178,20 +178,22 @@ material_override = ExtResource("5_skin")
 [node name="HipL" type="Node3D" parent="Visual/Pelvis"]
 position = Vector3(-0.145, -0.18, 0)
 
-[node name="UpperLegL" type="MeshInstance3D" parent="Visual/Pelvis/HipL"]
+[node name="UpperLegL" type="Node3D" parent="Visual/Pelvis/HipL"]
+
+[node name="UpperLegMesh" type="MeshInstance3D" parent="Visual/Pelvis/HipL/UpperLegL"]
 position = Vector3(0, -0.24, 0)
 mesh = SubResource("UpperLegMesh")
 material_override = ExtResource("3_pants")
 
-[node name="UtilityPodL" type="MeshInstance3D" parent="Visual/Pelvis/HipL"]
+[node name="UtilityPodL" type="MeshInstance3D" parent="Visual/Pelvis/HipL/UpperLegL"]
 position = Vector3(-0.125, -0.18, 0.015)
 mesh = SubResource("UtilityPodMesh")
 material_override = ExtResource("8_gear")
 
-[node name="KneeL" type="Node3D" parent="Visual/Pelvis/HipL"]
+[node name="KneeL" type="Node3D" parent="Visual/Pelvis/HipL/UpperLegL"]
 position = Vector3(0, -0.46, 0)
 
-[node name="LowerLegL" type="MeshInstance3D" parent="Visual/Pelvis/HipL/KneeL"]
+[node name="LowerLegL" type="MeshInstance3D" parent="Visual/Pelvis/HipL/UpperLegL/KneeL"]
 position = Vector3(0, -0.21, 0)
 mesh = SubResource("LowerLegMesh")
 material_override = ExtResource("3_pants")
@@ -207,20 +209,22 @@ material_override = ExtResource("7_boots")
 [node name="HipR" type="Node3D" parent="Visual/Pelvis"]
 position = Vector3(0.145, -0.18, 0)
 
-[node name="UpperLegR" type="MeshInstance3D" parent="Visual/Pelvis/HipR"]
+[node name="UpperLegR" type="Node3D" parent="Visual/Pelvis/HipR"]
+
+[node name="UpperLegMesh" type="MeshInstance3D" parent="Visual/Pelvis/HipR/UpperLegR"]
 position = Vector3(0, -0.24, 0)
 mesh = SubResource("UpperLegMesh")
 material_override = ExtResource("3_pants")
 
-[node name="UtilityPodR" type="MeshInstance3D" parent="Visual/Pelvis/HipR"]
+[node name="UtilityPodR" type="MeshInstance3D" parent="Visual/Pelvis/HipR/UpperLegR"]
 position = Vector3(0.125, -0.18, 0.015)
 mesh = SubResource("UtilityPodMesh")
 material_override = ExtResource("8_gear")
 
-[node name="KneeR" type="Node3D" parent="Visual/Pelvis/HipR"]
+[node name="KneeR" type="Node3D" parent="Visual/Pelvis/HipR/UpperLegR"]
 position = Vector3(0, -0.46, 0)
 
-[node name="LowerLegR" type="MeshInstance3D" parent="Visual/Pelvis/HipR/KneeR"]
+[node name="LowerLegR" type="MeshInstance3D" parent="Visual/Pelvis/HipR/UpperLegR/KneeR"]
 position = Vector3(0, -0.21, 0)
 mesh = SubResource("LowerLegMesh")
 material_override = ExtResource("3_pants")
