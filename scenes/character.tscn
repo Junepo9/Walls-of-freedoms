@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3]
+[gd_scene load_steps=27 format=3]
 
 [ext_resource type="Script" path="res://scripts/player_controller.gd" id="1_controller"]
 [ext_resource type="Script" path="res://scripts/character_visual.gd" id="2_visual"]
@@ -13,72 +13,108 @@
 radius = 0.29
 height = 1.92
 
-[sub_resource type="CapsuleMesh" id="PelvisMesh"]
-radius = 0.22
-height = 0.40
-radial_segments = 10
-rings = 4
-
-[sub_resource type="CapsuleMesh" id="TorsoMesh"]
-radius = 0.27
-height = 0.64
-radial_segments = 12
-rings = 4
-
-[sub_resource type="SphereMesh" id="HeadMesh"]
-radius = 0.22
-height = 0.44
-radial_segments = 12
-rings = 6
-
-[sub_resource type="SphereMesh" id="HairMesh"]
-radius = 0.235
-height = 0.47
-radial_segments = 12
-rings = 6
-
-[sub_resource type="CapsuleMesh" id="UpperArmMesh"]
-radius = 0.095
-height = 0.48
-radial_segments = 8
-rings = 3
-
-[sub_resource type="CapsuleMesh" id="ForearmMesh"]
-radius = 0.083
-height = 0.40
-radial_segments = 8
-rings = 3
-
-[sub_resource type="SphereMesh" id="HandMesh"]
-radius = 0.09
-height = 0.18
-radial_segments = 8
-rings = 4
-
-[sub_resource type="CapsuleMesh" id="UpperLegMesh"]
-radius = 0.12
-height = 0.48
-radial_segments = 9
-rings = 3
-
-[sub_resource type="CapsuleMesh" id="LowerLegMesh"]
-radius = 0.096
-height = 0.42
-radial_segments = 9
-rings = 3
-
-[sub_resource type="BoxMesh" id="FootMesh"]
-size = Vector3(0.19, 0.13, 0.32)
-
-[sub_resource type="CylinderMesh" id="CanisterMesh"]
-top_radius = 0.058
-bottom_radius = 0.075
-height = 0.36
+[sub_resource type="CylinderMesh" id="PelvisMesh"]
+top_radius = 0.14
+bottom_radius = 0.17
+height = 0.22
 radial_segments = 10
 rings = 2
 
+[sub_resource type="CylinderMesh" id="TorsoMesh"]
+top_radius = 0.20
+bottom_radius = 0.14
+height = 0.42
+radial_segments = 10
+rings = 2
+
+[sub_resource type="CylinderMesh" id="WaistMesh"]
+top_radius = 0.14
+bottom_radius = 0.135
+height = 0.18
+radial_segments = 10
+rings = 2
+
+[sub_resource type="BoxMesh" id="BeltMesh"]
+size = Vector3(0.31, 0.055, 0.205)
+
+[sub_resource type="CylinderMesh" id="NeckMesh"]
+top_radius = 0.064
+bottom_radius = 0.064
+height = 0.13
+radial_segments = 10
+rings = 2
+
+[sub_resource type="SphereMesh" id="HeadMesh"]
+radius = 0.14
+height = 0.31
+radial_segments = 12
+rings = 8
+
+[sub_resource type="SphereMesh" id="HairMesh"]
+radius = 0.15
+height = 0.19
+radial_segments = 12
+rings = 8
+
+[sub_resource type="SphereMesh" id="HairTuftMesh"]
+radius = 0.065
+height = 0.16
+radial_segments = 8
+rings = 6
+
+[sub_resource type="CylinderMesh" id="UpperArmMesh"]
+top_radius = 0.063
+bottom_radius = 0.050
+height = 0.32
+radial_segments = 8
+rings = 2
+
+[sub_resource type="CylinderMesh" id="ForearmMesh"]
+top_radius = 0.051
+bottom_radius = 0.042
+height = 0.29
+radial_segments = 8
+rings = 2
+
+[sub_resource type="SphereMesh" id="HandMesh"]
+radius = 0.055
+height = 0.11
+radial_segments = 8
+rings = 6
+
+[sub_resource type="CylinderMesh" id="UpperLegMesh"]
+top_radius = 0.10
+bottom_radius = 0.073
+height = 0.40
+radial_segments = 9
+rings = 2
+
+[sub_resource type="CylinderMesh" id="LowerLegMesh"]
+top_radius = 0.073
+bottom_radius = 0.052
+height = 0.35
+radial_segments = 9
+rings = 2
+
+[sub_resource type="BoxMesh" id="FootMesh"]
+size = Vector3(0.16, 0.12, 0.27)
+
+[sub_resource type="CylinderMesh" id="BootUpperMesh"]
+top_radius = 0.067
+bottom_radius = 0.072
+height = 0.18
+radial_segments = 9
+rings = 2
+
+[sub_resource type="CylinderMesh" id="CanisterMesh"]
+top_radius = 0.04
+bottom_radius = 0.045
+height = 0.23
+radial_segments = 8
+rings = 2
+
 [sub_resource type="BoxMesh" id="UtilityPodMesh"]
-size = Vector3(0.14, 0.22, 0.15)
+size = Vector3(0.085, 0.15, 0.105)
 
 [node name="Character" type="CharacterBody3D"]
 collision_layer = 1
@@ -102,137 +138,177 @@ mesh = SubResource("PelvisMesh")
 material_override = ExtResource("3_pants")
 
 [node name="GasTankL" type="MeshInstance3D" parent="Visual/Pelvis"]
-position = Vector3(-0.235, 0.02, 0.105)
+position = Vector3(-0.155, -0.015, -0.075)
 mesh = SubResource("CanisterMesh")
 material_override = ExtResource("8_gear")
 
 [node name="GasTankR" type="MeshInstance3D" parent="Visual/Pelvis"]
-position = Vector3(0.235, 0.02, 0.105)
+position = Vector3(0.155, -0.015, -0.075)
 mesh = SubResource("CanisterMesh")
 material_override = ExtResource("8_gear")
 
 [node name="Torso" type="Node3D" parent="Visual/Pelvis"]
-position = Vector3(0, 0.42, 0)
+position = Vector3(0, 0.37, 0)
 
 [node name="TorsoMesh" type="MeshInstance3D" parent="Visual/Pelvis/Torso"]
+position = Vector3(0, 0.06, 0)
 mesh = SubResource("TorsoMesh")
 material_override = ExtResource("4_jacket")
 
+[node name="WaistMesh" type="MeshInstance3D" parent="Visual/Pelvis/Torso"]
+position = Vector3(0, -0.20, 0)
+mesh = SubResource("WaistMesh")
+material_override = ExtResource("4_jacket")
+
+[node name="BeltMesh" type="MeshInstance3D" parent="Visual/Pelvis/Torso"]
+position = Vector3(0, -0.31, 0)
+mesh = SubResource("BeltMesh")
+material_override = ExtResource("4_jacket")
+
+[node name="Neck" type="MeshInstance3D" parent="Visual/Pelvis/Torso"]
+position = Vector3(0, 0.32, 0)
+mesh = SubResource("NeckMesh")
+material_override = ExtResource("5_skin")
+
 [node name="Head" type="Node3D" parent="Visual/Pelvis/Torso"]
-position = Vector3(0, 0.52, 0)
+position = Vector3(0, 0.43, 0)
 
 [node name="Face" type="MeshInstance3D" parent="Visual/Pelvis/Torso/Head"]
+position = Vector3(0, 0.02, 0.01)
+scale = Vector3(0.94, 1.0, 0.88)
 mesh = SubResource("HeadMesh")
 material_override = ExtResource("5_skin")
 
 [node name="HairCap" type="MeshInstance3D" parent="Visual/Pelvis/Torso/Head"]
-position = Vector3(0, 0.105, 0.005)
-scale = Vector3(1.0, 0.57, 1.0)
+position = Vector3(0, 0.13, -0.005)
+scale = Vector3(1.0, 0.68, 1.0)
 mesh = SubResource("HairMesh")
 material_override = ExtResource("6_hair")
 
+[node name="HairTuftL" type="MeshInstance3D" parent="Visual/Pelvis/Torso/Head"]
+position = Vector3(-0.125, 0.025, -0.005)
+scale = Vector3(0.72, 0.95, 0.78)
+mesh = SubResource("HairTuftMesh")
+material_override = ExtResource("6_hair")
+
+[node name="HairTuftR" type="MeshInstance3D" parent="Visual/Pelvis/Torso/Head"]
+position = Vector3(0.125, 0.025, -0.005)
+scale = Vector3(0.72, 0.95, 0.78)
+mesh = SubResource("HairTuftMesh")
+material_override = ExtResource("6_hair")
+
 [node name="ShoulderL" type="Node3D" parent="Visual/Pelvis/Torso"]
-position = Vector3(-0.315, 0.22, 0)
+position = Vector3(-0.245, 0.145, 0)
 rotation = Vector3(0, 0, -0.10)
 
 [node name="UpperArmL" type="MeshInstance3D" parent="Visual/Pelvis/Torso/ShoulderL"]
-position = Vector3(0, -0.24, 0)
+position = Vector3(0, -0.16, 0)
 mesh = SubResource("UpperArmMesh")
 material_override = ExtResource("4_jacket")
 
 [node name="ElbowL" type="Node3D" parent="Visual/Pelvis/Torso/ShoulderL"]
-position = Vector3(0, -0.45, 0)
+position = Vector3(0, -0.31, 0)
 
 [node name="ForearmL" type="MeshInstance3D" parent="Visual/Pelvis/Torso/ShoulderL/ElbowL"]
-position = Vector3(0, -0.20, 0)
+position = Vector3(0, -0.145, 0)
 mesh = SubResource("ForearmMesh")
 material_override = ExtResource("4_jacket")
 
 [node name="Hand" type="MeshInstance3D" parent="Visual/Pelvis/Torso/ShoulderL/ElbowL"]
-position = Vector3(0, -0.39, 0)
+position = Vector3(0, -0.30, 0)
 mesh = SubResource("HandMesh")
 material_override = ExtResource("5_skin")
 
 [node name="ShoulderR" type="Node3D" parent="Visual/Pelvis/Torso"]
-position = Vector3(0.315, 0.22, 0)
+position = Vector3(0.245, 0.145, 0)
 rotation = Vector3(0, 0, 0.10)
 
 [node name="UpperArmR" type="MeshInstance3D" parent="Visual/Pelvis/Torso/ShoulderR"]
-position = Vector3(0, -0.24, 0)
+position = Vector3(0, -0.16, 0)
 mesh = SubResource("UpperArmMesh")
 material_override = ExtResource("4_jacket")
 
 [node name="ElbowR" type="Node3D" parent="Visual/Pelvis/Torso/ShoulderR"]
-position = Vector3(0, -0.45, 0)
+position = Vector3(0, -0.31, 0)
 
 [node name="ForearmR" type="MeshInstance3D" parent="Visual/Pelvis/Torso/ShoulderR/ElbowR"]
-position = Vector3(0, -0.20, 0)
+position = Vector3(0, -0.145, 0)
 mesh = SubResource("ForearmMesh")
 material_override = ExtResource("4_jacket")
 
 [node name="Hand" type="MeshInstance3D" parent="Visual/Pelvis/Torso/ShoulderR/ElbowR"]
-position = Vector3(0, -0.39, 0)
+position = Vector3(0, -0.30, 0)
 mesh = SubResource("HandMesh")
 material_override = ExtResource("5_skin")
 
 [node name="HipL" type="Node3D" parent="Visual/Pelvis"]
-position = Vector3(-0.145, -0.18, 0)
+position = Vector3(-0.125, -0.15, 0)
 
 [node name="UpperLegL" type="Node3D" parent="Visual/Pelvis/HipL"]
 
 [node name="UpperLegMesh" type="MeshInstance3D" parent="Visual/Pelvis/HipL/UpperLegL"]
-position = Vector3(0, -0.24, 0)
+position = Vector3(0, -0.20, 0)
 mesh = SubResource("UpperLegMesh")
 material_override = ExtResource("3_pants")
 
 [node name="UtilityPodL" type="MeshInstance3D" parent="Visual/Pelvis/HipL/UpperLegL"]
-position = Vector3(-0.125, -0.18, 0.015)
+position = Vector3(-0.085, -0.15, -0.035)
 mesh = SubResource("UtilityPodMesh")
 material_override = ExtResource("8_gear")
 
 [node name="KneeL" type="Node3D" parent="Visual/Pelvis/HipL/UpperLegL"]
-position = Vector3(0, -0.46, 0)
+position = Vector3(0, -0.39, 0)
 
 [node name="LowerLegL" type="MeshInstance3D" parent="Visual/Pelvis/HipL/UpperLegL/KneeL"]
-position = Vector3(0, -0.21, 0)
+position = Vector3(0, -0.175, 0)
 mesh = SubResource("LowerLegMesh")
 material_override = ExtResource("3_pants")
 
 [node name="FootL" type="Node3D" parent="Visual/Pelvis/HipL/UpperLegL/KneeL"]
-position = Vector3(0, -0.40, 0)
+position = Vector3(0, -0.34, 0)
+
+[node name="BootUpperL" type="MeshInstance3D" parent="Visual/Pelvis/HipL/UpperLegL/KneeL/FootL"]
+position = Vector3(0, -0.085, 0.015)
+mesh = SubResource("BootUpperMesh")
+material_override = ExtResource("7_boots")
 
 [node name="FootMesh" type="MeshInstance3D" parent="Visual/Pelvis/HipL/UpperLegL/KneeL/FootL"]
-position = Vector3(0, -0.035, 0.075)
+position = Vector3(0, -0.025, 0.055)
 mesh = SubResource("FootMesh")
 material_override = ExtResource("7_boots")
 
 [node name="HipR" type="Node3D" parent="Visual/Pelvis"]
-position = Vector3(0.145, -0.18, 0)
+position = Vector3(0.125, -0.15, 0)
 
 [node name="UpperLegR" type="Node3D" parent="Visual/Pelvis/HipR"]
 
 [node name="UpperLegMesh" type="MeshInstance3D" parent="Visual/Pelvis/HipR/UpperLegR"]
-position = Vector3(0, -0.24, 0)
+position = Vector3(0, -0.20, 0)
 mesh = SubResource("UpperLegMesh")
 material_override = ExtResource("3_pants")
 
 [node name="UtilityPodR" type="MeshInstance3D" parent="Visual/Pelvis/HipR/UpperLegR"]
-position = Vector3(0.125, -0.18, 0.015)
+position = Vector3(0.085, -0.15, -0.035)
 mesh = SubResource("UtilityPodMesh")
 material_override = ExtResource("8_gear")
 
 [node name="KneeR" type="Node3D" parent="Visual/Pelvis/HipR/UpperLegR"]
-position = Vector3(0, -0.46, 0)
+position = Vector3(0, -0.39, 0)
 
 [node name="LowerLegR" type="MeshInstance3D" parent="Visual/Pelvis/HipR/UpperLegR/KneeR"]
-position = Vector3(0, -0.21, 0)
+position = Vector3(0, -0.175, 0)
 mesh = SubResource("LowerLegMesh")
 material_override = ExtResource("3_pants")
 
 [node name="FootR" type="Node3D" parent="Visual/Pelvis/HipR/UpperLegR/KneeR"]
-position = Vector3(0, -0.40, 0)
+position = Vector3(0, -0.34, 0)
+
+[node name="BootUpperR" type="MeshInstance3D" parent="Visual/Pelvis/HipR/UpperLegR/KneeR/FootR"]
+position = Vector3(0, -0.085, 0.015)
+mesh = SubResource("BootUpperMesh")
+material_override = ExtResource("7_boots")
 
 [node name="FootMesh" type="MeshInstance3D" parent="Visual/Pelvis/HipR/UpperLegR/KneeR/FootR"]
-position = Vector3(0, -0.035, 0.075)
+position = Vector3(0, -0.025, 0.055)
 mesh = SubResource("FootMesh")
 material_override = ExtResource("7_boots")

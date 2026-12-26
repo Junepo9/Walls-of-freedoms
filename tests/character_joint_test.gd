@@ -27,6 +27,50 @@ func _run_test() -> void:
 	var knee_l := visual.get_node("Pelvis/HipL/UpperLegL/KneeL") as Node3D
 	var knee_r := visual.get_node("Pelvis/HipR/UpperLegR/KneeR") as Node3D
 	var foot_l := visual.get_node("Pelvis/HipL/UpperLegL/KneeL/FootL") as Node3D
+	var pelvis_mesh := visual.get_node("Pelvis/PelvisMesh") as MeshInstance3D
+	var chest_mesh := visual.get_node("Pelvis/Torso/TorsoMesh") as MeshInstance3D
+	var waist_mesh := visual.get_node("Pelvis/Torso/WaistMesh") as MeshInstance3D
+	var face_mesh := visual.get_node("Pelvis/Torso/Head/Face") as MeshInstance3D
+	var hair_tuft_l := visual.get_node("Pelvis/Torso/Head/HairTuftL") as MeshInstance3D
+	var arm_mesh_l := visual.get_node("Pelvis/Torso/ShoulderL/UpperArmL") as MeshInstance3D
+	var thigh_mesh_l := visual.get_node("Pelvis/HipL/UpperLegL/UpperLegMesh") as MeshInstance3D
+	var calf_mesh_l := visual.get_node("Pelvis/HipL/UpperLegL/KneeL/LowerLegL") as MeshInstance3D
+	var boot_mesh_l := visual.get_node("Pelvis/HipL/UpperLegL/KneeL/FootL/BootUpperL") as MeshInstance3D
+	var gas_tank_l := visual.get_node("Pelvis/GasTankL") as MeshInstance3D
+	var utility_pod_l := visual.get_node("Pelvis/HipL/UpperLegL/UtilityPodL") as MeshInstance3D
+
+	_expect(pelvis_mesh.mesh is CylinderMesh, "Pelvis must be a distinct tapered hip form")
+	_expect(chest_mesh.mesh is CylinderMesh and waist_mesh.mesh is CylinderMesh,
+		"Chest and waist must be separate tapered torso sections")
+	var chest_shape := chest_mesh.mesh as CylinderMesh
+	_expect(chest_shape.top_radius > chest_shape.bottom_radius,
+		"Chest must taper from broader shoulders toward the waist")
+	_expect(face_mesh.mesh is SphereMesh and hair_tuft_l.mesh is SphereMesh,
+		"Head and hair tufts must use separate human-like primitive forms")
+	_expect(arm_mesh_l.mesh is CylinderMesh and thigh_mesh_l.mesh is CylinderMesh
+		and calf_mesh_l.mesh is CylinderMesh,
+		"Arms, thighs, and calves must use tapered segments")
+	var thigh_shape := thigh_mesh_l.mesh as CylinderMesh
+	var calf_shape := calf_mesh_l.mesh as CylinderMesh
+	_expect(thigh_shape.top_radius > thigh_shape.bottom_radius
+		and calf_shape.top_radius > calf_shape.bottom_radius,
+		"White trouser legs must taper toward the knees and ankles")
+	_expect(boot_mesh_l.mesh is CylinderMesh, "Boot upper must be distinct from the foot")
+	_expect(gas_tank_l.mesh is CylinderMesh and utility_pod_l.mesh is BoxMesh,
+		"ODM gas canister and thigh pod must remain compact and mounted")
+	_expect(absf(shoulder_l.position.x) > 0.20 and absf(upper_l.get_parent().position.x) > 0.10,
+		"Shoulders and hips must retain anatomical pivot spacing")
+
+	var viewport_size := character.get_viewport().get_visible_rect().size
+	var joystick_center: Vector2 = character.call("_joystick_center", viewport_size)
+	character.call("_update_joystick", joystick_center + Vector2(36.0 * 0.449, 0.0), viewport_size)
+	_expect(character.call("get_movement_mode") == "WALK", "Joystick below 45% must select WALK")
+	character.call("_update_joystick", joystick_center + Vector2(36.0 * 0.451, 0.0), viewport_size)
+	_expect(character.call("get_movement_mode") == "RUN", "Joystick at or above 45% must select RUN")
+	character.call("_update_joystick", joystick_center + Vector2(36.0, 0.0), viewport_size)
+	var full_joystick: Vector2 = character.call("get_joystick_direction")
+	_expect(is_equal_approx(full_joystick.length(), 1.0), "Joystick outer ring must normalize to full magnitude 1.0")
+	character.call("_update_joystick", joystick_center, viewport_size)
 
 	# The cadet's local forward axis is +Z and follows the CharacterBody yaw.
 	character.rotation.y = 0.0

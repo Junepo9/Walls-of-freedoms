@@ -5,7 +5,7 @@ extends CharacterBody3D
 @export var gravity_strength: float = 18.0
 @export var acceleration: float = 20.0
 @export var orbit_sensitivity: float = 0.0042
-@export var run_threshold: float = 0.48
+@export var run_threshold: float = 0.45
 
 var _camera_pivot: Node3D
 var _spring_arm: SpringArm3D
@@ -20,7 +20,6 @@ var _mouse_joystick: bool = false
 var _jump_requested: bool = false
 var _visual: Node3D
 var _is_running: bool = false
-var _sprint_enabled: bool = false
 var _camera_debug_timer: float = 0.0
 
 func _ready() -> void:
@@ -35,9 +34,6 @@ func configure_camera(pivot: Node3D) -> void:
 func request_jump() -> void:
 	_jump_requested = true
 
-func set_sprint_enabled(enabled: bool) -> void:
-	_sprint_enabled = enabled
-
 func get_joystick_direction() -> Vector2:
 	return _joystick_direction
 
@@ -48,18 +44,17 @@ func get_selected_move_speed() -> float:
 	return run_speed if _is_run_requested() else walk_speed
 
 func _is_run_requested() -> bool:
-	return _sprint_enabled or _joystick_direction.length() >= run_threshold or Input.is_key_pressed(KEY_SHIFT)
+	return _joystick_direction.length() >= run_threshold or Input.is_key_pressed(KEY_SHIFT)
 
 func _input(event: InputEvent) -> void:
 	var viewport_size := get_viewport().get_visible_rect().size
 	var jump_area := Rect2(Vector2(viewport_size.x - 192.0, viewport_size.y - 132.0), Vector2(192.0, 132.0))
-	var sprint_area := Rect2(Vector2(viewport_size.x - 350.0, viewport_size.y - 132.0), Vector2(158.0, 132.0))
 	if event is InputEventScreenTouch:
 		var touch := event as InputEventScreenTouch
 		if touch.pressed:
-			if jump_area.has_point(touch.position) or sprint_area.has_point(touch.position):
+			if jump_area.has_point(touch.position):
 				return
-			if touch.position.x < viewport_size.x * 0.47 and touch.position.y > viewport_size.y * 0.52 and touch.position.distance_to(_joystick_center(viewport_size)) < 180.0:
+			if touch.position.x < viewport_size.x * 0.47 and touch.position.y > viewport_size.y * 0.52 and touch.position.distance_to(_joystick_center(viewport_size)) <= 72.0:
 				_joystick_finger = touch.index
 				_update_joystick(touch.position, viewport_size)
 			elif touch.position.x > viewport_size.x * 0.50:
@@ -85,7 +80,7 @@ func _input(event: InputEvent) -> void:
 		if mouse_button.button_index == MOUSE_BUTTON_RIGHT:
 			_mouse_orbit = mouse_button.pressed
 		elif mouse_button.button_index == MOUSE_BUTTON_LEFT:
-			if mouse_button.pressed and mouse_button.position.distance_to(_joystick_center(viewport_size)) < 180.0:
+			if mouse_button.pressed and mouse_button.position.distance_to(_joystick_center(viewport_size)) <= 72.0:
 				_mouse_joystick = true
 				_update_joystick(mouse_button.position, viewport_size)
 			elif not mouse_button.pressed:
@@ -159,10 +154,10 @@ func _read_movement_input() -> Vector2:
 	return keyboard.limit_length(1.0)
 
 func _joystick_center(viewport_size: Vector2) -> Vector2:
-	return Vector2(104.0, viewport_size.y - 104.0)
+	return Vector2(104.0, viewport_size.y - 106.0)
 
 func _update_joystick(position: Vector2, viewport_size: Vector2) -> void:
-	_joystick_direction = ((position - _joystick_center(viewport_size)) / 68.0).limit_length(1.0)
+	_joystick_direction = ((position - _joystick_center(viewport_size)) / 36.0).limit_length(1.0)
 
 func _apply_orbit(relative_motion: Vector2) -> void:
 	_camera_yaw -= relative_motion.x * orbit_sensitivity

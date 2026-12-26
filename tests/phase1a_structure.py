@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Structural regression checks for the Phase 1A.2c Android project."""
+"""Structural regression checks for the Phase 1A.3 Android project."""
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -19,7 +19,7 @@ def read(path: str) -> str:
 
 def main() -> None:
     missing = [path for path in REQUIRED_FILES if not (ROOT / path).is_file()]
-    assert not missing, f"Missing Phase 1A.2c files: {missing}"
+    assert not missing, f"Missing Phase 1A.3 files: {missing}"
     project = read("project.godot")
     assert 'run/main_scene="res://scenes/game.tscn"' in project
     assert 'renderer/rendering_method.mobile="gl_compatibility"' in project
@@ -36,7 +36,26 @@ def main() -> None:
         '[node name="FootL" type="Node3D" parent="Visual/Pelvis/HipL/UpperLegL/KneeL"]',
     ):
         assert node in character, f"Joint hierarchy missing: {node}"
-    assert character.count('position = Vector3(0, -0.035, 0.075)') == 2, "Both feet must point +Z"
+    assert character.count('position = Vector3(0, -0.025, 0.055)') == 2, "Both boot toes must point +Z"
+
+    for token in (
+        '[sub_resource type="CylinderMesh" id="PelvisMesh"]',
+        '[sub_resource type="CylinderMesh" id="TorsoMesh"]',
+        '[sub_resource type="CylinderMesh" id="WaistMesh"]',
+        '[sub_resource type="SphereMesh" id="HeadMesh"]',
+        '[sub_resource type="SphereMesh" id="HairTuftMesh"]',
+        '[sub_resource type="CylinderMesh" id="UpperArmMesh"]',
+        '[sub_resource type="CylinderMesh" id="UpperLegMesh"]',
+        '[sub_resource type="CylinderMesh" id="LowerLegMesh"]',
+        '[node name="Neck" type="MeshInstance3D"',
+        '[node name="BootUpperL" type="MeshInstance3D"',
+    ):
+        assert token in character, f"Humanoid proportion mesh missing: {token}"
+    assert '[sub_resource type="CapsuleMesh"' not in character, "Old capsule-stack meshes must be removed"
+    assert 'material_override = ExtResource("4_jacket")' in character
+    assert 'material_override = ExtResource("3_pants")' in character
+    assert character.count('mesh = SubResource("CanisterMesh")') == 2
+    assert character.count('mesh = SubResource("UtilityPodMesh")') == 2
 
     visual = read("scripts/character_visual.gd")
     for token in (
@@ -54,18 +73,31 @@ def main() -> None:
     for token in (
         "forward_foot_seen", "backward_knee_bend_seen", "opposite_arm_phase_seen",
         "elbows_fold_forward", "run_peak > walk_peak * 1.5",
-        "Visual must face +Z", "CHARACTER_JOINT_TEST_OK",
+        "Joystick below 45% must select WALK", "Joystick at or above 45% must select RUN",
+        "Joystick outer ring must normalize to full magnitude 1.0",
+        "Chest must taper from broader shoulders toward the waist",
+        "CHARACTER_JOINT_TEST_OK",
     ):
-        assert token in test, f"Joint regression assertion missing: {token}"
+        assert token in test, f"Joint/movement regression assertion missing: {token}"
 
     building = read("scenes/building.tscn")
-    for node in ("BuildingBody", "StoneBase", "RoofSlopeLeft", "RoofSlopeRight",
-                 "RoofRidge", "Chimney", "WindowFrameStreetLeftNear",
-                 "WindowFrameStreetRightNear", "WindowFrameStreetLeftGround",
-                 "WindowFrameStreetRightGround", "WindowFrameStreetLeftGroundFar",
-                 "WindowFrameStreetRightGroundFar", "TimberFacadeBeamUpper",
-                 "TimberFacadeBeamLower"):
+    for node in (
+        "BuildingBody", "StoneBase", "RoofSlopeLeft", "RoofSlopeRight",
+        "RoofRidge", "Chimney", "WindowFrameStreetLeftNear",
+        "WindowFrameStreetRightNear", "WindowFrameStreetLeftGround",
+        "WindowFrameStreetRightGround", "WindowFrameStreetLeftGroundFar",
+        "WindowFrameStreetRightGroundFar", "TimberFacadeBeamUpper",
+        "TimberFacadeBeamLower", "WindowFrameArchLeft", "WindowGlassArchLeft",
+        "WindowFrameArchStreetLeftGround", "WindowGlassArchStreetRightGroundFar",
+    ):
         assert f'name="{node}"' in building, f"District node missing: {node}"
+    assert '[sub_resource type="BoxMesh" id="WindowFrameMesh"]' in building
+    assert '[sub_resource type="BoxMesh" id="WindowGlassMesh"]' in building
+    assert '[sub_resource type="SphereMesh" id="WindowFrameArchMesh"]' in building
+    assert '[sub_resource type="SphereMesh" id="WindowGlassArchMesh"]' in building
+    assert '[sub_resource type="CapsuleMesh" id="WindowFrameMesh"]' not in building
+    assert building.count('mesh = SubResource("WindowFrameArchMesh")') == 10
+    assert building.count('mesh = SubResource("WindowGlassArchMesh")') == 10
     timber = building.split('[sub_resource type="BoxMesh" id="TimberBeamMesh"]', 1)[1].split("\n\n", 1)[0]
     assert "Vector3(14.4, 0.24, 0.22)" in timber, "Timber should be horizontal, not vertical"
     for material in ("plaster_warm", "stone_base_warm", "roof_terracotta",
@@ -84,16 +116,23 @@ def main() -> None:
     print("BUILDING_MATERIALS_OK: " + ", ".join(checks))
 
     game = read("scripts/game.gd")
-    for token in ("SPRINT: OFF", "MovementModeLabel", "WALK", "RUN", "get_movement_mode"):
+    for token in ("MovementModeLabel", "WALK", "RUN", "get_movement_mode"):
         assert token in game, f"Run HUD missing: {token}"
+    assert "SprintButton" not in game and "_sprint_button" not in game, "Sprint button must be removed"
+    assert "stick * 36.0" in game, "HUD knob must reach the outer joystick ring"
+
     controller = read("scripts/player_controller.gd")
     for token in (
         "walk_speed: float = 3.0", "run_speed: float = 8.0",
-        "run_threshold: float = 0.48", "func set_sprint_enabled",
-        "func get_movement_mode", "atan2(move_direction.x, move_direction.z)",
+        "run_threshold: float = 0.45", "func get_movement_mode",
+        "/ 36.0).limit_length(1.0)", "distance_to(_joystick_center(viewport_size)) <= 72.0",
+        "return Vector2(104.0, viewport_size.y - 106.0)",
+        "atan2(move_direction.x, move_direction.z)",
     ):
         assert token in controller, f"Movement/facing setting missing: {token}"
-    print("PHASE1A2C_STRUCTURE_OK")
+    for token in ("sprint_enabled", "sprint_area", "set_sprint_enabled"):
+        assert token not in controller, f"Removed sprint-button logic returned: {token}"
+    print("PHASE1A3_STRUCTURE_OK")
 
 
 if __name__ == "__main__":

@@ -112,10 +112,10 @@ jobs:
           fi
           grep -q "CHARACTER_JOINT_TEST_OK" character_joint.log
 
-      - name: Validate Phase 1A.2c structure and material assignments
+      - name: Validate Phase 1A.3 structure and material assignments
         run: python3 tests/phase1a_structure.py
 
-      - name: Run Phase 1A.2c headless scene smoke test
+      - name: Run Phase 1A.3 headless scene smoke test
         shell: bash
         run: |
           set -euo pipefail
@@ -135,17 +135,17 @@ jobs:
           export GODOT_ANDROID_KEYSTORE_DEBUG_PATH="$HOME/.android/debug.keystore"
           export GODOT_ANDROID_KEYSTORE_DEBUG_USER="androiddebugkey"
           export GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD="android"
-          godot --headless --path . --export-debug "Android" build/walls-of-freedom-v0.1.3.apk
-          test -s build/walls-of-freedom-v0.1.3.apk
-          unzip -t build/walls-of-freedom-v0.1.3.apk
-          ls -lh build/walls-of-freedom-v0.1.3.apk
-          sha256sum build/walls-of-freedom-v0.1.3.apk
+          godot --headless --path . --export-debug "Android" build/walls-of-freedom-v0.1.4.apk
+          test -s build/walls-of-freedom-v0.1.4.apk
+          unzip -t build/walls-of-freedom-v0.1.4.apk
+          ls -lh build/walls-of-freedom-v0.1.4.apk
+          sha256sum build/walls-of-freedom-v0.1.4.apk
 
       - name: Upload Android APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: walls-of-freedom-v0.1.3-apk
-          path: build/walls-of-freedom-v0.1.3.apk
+          name: walls-of-freedom-v0.1.4-apk
+          path: build/walls-of-freedom-v0.1.4.apk
           if-no-files-found: error
           retention-days: 30
 
@@ -154,6 +154,6 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           name: Walls of Freedom ${{ github.ref_name }}
-          files: build/walls-of-freedom-v0.1.3.apk
+          files: build/walls-of-freedom-v0.1.4.apk
           fail_on_unmatched_files: true
           generate_release_notes: true

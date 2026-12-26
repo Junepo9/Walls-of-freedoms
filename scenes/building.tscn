@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene load_steps=17 format=3]
 
 [ext_resource type="StandardMaterial3D" path="res://assets/materials/plaster_warm.tres" id="1_plaster"]
 [ext_resource type="StandardMaterial3D" path="res://assets/materials/stone_base_warm.tres" id="2_stone"]
@@ -24,17 +24,23 @@ size = Vector3(0.48, 0.52, 16.0)
 [sub_resource type="BoxMesh" id="ChimneyMesh"]
 size = Vector3(1.0, 3.8, 1.0)
 
-[sub_resource type="CapsuleMesh" id="WindowFrameMesh"]
-radius = 0.34
-height = 1.95
-radial_segments = 8
-rings = 4
+[sub_resource type="BoxMesh" id="WindowFrameMesh"]
+size = Vector3(0.78, 1.28, 0.08)
 
-[sub_resource type="CapsuleMesh" id="WindowGlassMesh"]
-radius = 0.24
-height = 1.68
-radial_segments = 8
-rings = 4
+[sub_resource type="BoxMesh" id="WindowGlassMesh"]
+size = Vector3(0.58, 1.04, 0.035)
+
+[sub_resource type="SphereMesh" id="WindowFrameArchMesh"]
+radius = 0.39
+height = 0.78
+radial_segments = 12
+rings = 8
+
+[sub_resource type="SphereMesh" id="WindowGlassArchMesh"]
+radius = 0.29
+height = 0.58
+radial_segments = 12
+rings = 8
 
 [sub_resource type="BoxMesh" id="TimberBeamMesh"]
 size = Vector3(14.4, 0.24, 0.22)
@@ -86,22 +92,22 @@ mesh = SubResource("ChimneyMesh")
 surface_material_override/0 = ExtResource("2_stone")
 
 [node name="WindowFrameLeft" type="MeshInstance3D" parent="."]
-position = Vector3(-4.5, 18.8, -7.12)
+position = Vector3(-4.5, 18.8, -7.0)
 mesh = SubResource("WindowFrameMesh")
 surface_material_override/0 = ExtResource("4_timber")
 
 [node name="WindowGlassLeft" type="MeshInstance3D" parent="."]
-position = Vector3(-4.5, 18.8, -7.19)
+position = Vector3(-4.5, 18.8, -7.01)
 mesh = SubResource("WindowGlassMesh")
 surface_material_override/0 = ExtResource("5_glass")
 
 [node name="WindowFrameRight" type="MeshInstance3D" parent="."]
-position = Vector3(4.5, 18.8, -7.12)
+position = Vector3(4.5, 18.8, -7.0)
 mesh = SubResource("WindowFrameMesh")
 surface_material_override/0 = ExtResource("4_timber")
 
 [node name="WindowGlassRight" type="MeshInstance3D" parent="."]
-position = Vector3(4.5, 18.8, -7.19)
+position = Vector3(4.5, 18.8, -7.01)
 mesh = SubResource("WindowGlassMesh")
 surface_material_override/0 = ExtResource("5_glass")
 
@@ -131,100 +137,237 @@ mesh = SubResource("TimberBeamMesh")
 surface_material_override/0 = ExtResource("4_timber")
 
 [node name="WindowFrameStreetLeftNear" type="MeshInstance3D" parent="."]
-position = Vector3(-8.08, 18.8, -3.5)
+position = Vector3(-8.0, 18.8, -3.5)
 rotation = Vector3(0, 1.5708, 0)
 mesh = SubResource("WindowFrameMesh")
 surface_material_override/0 = ExtResource("4_timber")
 
 [node name="WindowGlassStreetLeftNear" type="MeshInstance3D" parent="."]
-position = Vector3(-8.15, 18.8, -3.5)
+position = Vector3(-8.01, 18.8, -3.5)
 rotation = Vector3(0, 1.5708, 0)
 mesh = SubResource("WindowGlassMesh")
 surface_material_override/0 = ExtResource("5_glass")
 
 [node name="WindowFrameStreetLeftFar" type="MeshInstance3D" parent="."]
-position = Vector3(-8.08, 18.8, 3.5)
+position = Vector3(-8.0, 18.8, 3.5)
 rotation = Vector3(0, 1.5708, 0)
 mesh = SubResource("WindowFrameMesh")
 surface_material_override/0 = ExtResource("4_timber")
 
 [node name="WindowGlassStreetLeftFar" type="MeshInstance3D" parent="."]
-position = Vector3(-8.15, 18.8, 3.5)
+position = Vector3(-8.01, 18.8, 3.5)
 rotation = Vector3(0, 1.5708, 0)
 mesh = SubResource("WindowGlassMesh")
 surface_material_override/0 = ExtResource("5_glass")
 
 [node name="WindowFrameStreetRightNear" type="MeshInstance3D" parent="."]
-position = Vector3(8.08, 18.8, -3.5)
+position = Vector3(8.0, 18.8, -3.5)
 rotation = Vector3(0, -1.5708, 0)
 mesh = SubResource("WindowFrameMesh")
 surface_material_override/0 = ExtResource("4_timber")
 
 [node name="WindowGlassStreetRightNear" type="MeshInstance3D" parent="."]
-position = Vector3(8.15, 18.8, -3.5)
+position = Vector3(8.01, 18.8, -3.5)
 rotation = Vector3(0, -1.5708, 0)
 mesh = SubResource("WindowGlassMesh")
 surface_material_override/0 = ExtResource("5_glass")
 
 [node name="WindowFrameStreetRightFar" type="MeshInstance3D" parent="."]
-position = Vector3(8.08, 18.8, 3.5)
+position = Vector3(8.0, 18.8, 3.5)
 rotation = Vector3(0, -1.5708, 0)
 mesh = SubResource("WindowFrameMesh")
 surface_material_override/0 = ExtResource("4_timber")
 
 [node name="WindowGlassStreetRightFar" type="MeshInstance3D" parent="."]
-position = Vector3(8.15, 18.8, 3.5)
+position = Vector3(8.01, 18.8, 3.5)
 rotation = Vector3(0, -1.5708, 0)
 mesh = SubResource("WindowGlassMesh")
 surface_material_override/0 = ExtResource("5_glass")
 
 
 [node name="WindowFrameStreetLeftGround" type="MeshInstance3D" parent="."]
-position = Vector3(-8.08, 7.2, -3.5)
+position = Vector3(-8.0, 7.2, -3.5)
 rotation = Vector3(0, 1.5708, 0)
 mesh = SubResource("WindowFrameMesh")
 surface_material_override/0 = ExtResource("4_timber")
 
 [node name="WindowGlassStreetLeftGround" type="MeshInstance3D" parent="."]
-position = Vector3(-8.15, 7.2, -3.5)
+position = Vector3(-8.01, 7.2, -3.5)
 rotation = Vector3(0, 1.5708, 0)
 mesh = SubResource("WindowGlassMesh")
 surface_material_override/0 = ExtResource("5_glass")
 
 [node name="WindowFrameStreetLeftGroundFar" type="MeshInstance3D" parent="."]
-position = Vector3(-8.08, 7.2, 3.5)
+position = Vector3(-8.0, 7.2, 3.5)
 rotation = Vector3(0, 1.5708, 0)
 mesh = SubResource("WindowFrameMesh")
 surface_material_override/0 = ExtResource("4_timber")
 
 [node name="WindowGlassStreetLeftGroundFar" type="MeshInstance3D" parent="."]
-position = Vector3(-8.15, 7.2, 3.5)
+position = Vector3(-8.01, 7.2, 3.5)
 rotation = Vector3(0, 1.5708, 0)
 mesh = SubResource("WindowGlassMesh")
 surface_material_override/0 = ExtResource("5_glass")
 
 [node name="WindowFrameStreetRightGround" type="MeshInstance3D" parent="."]
-position = Vector3(8.08, 7.2, -3.5)
+position = Vector3(8.0, 7.2, -3.5)
 rotation = Vector3(0, -1.5708, 0)
 mesh = SubResource("WindowFrameMesh")
 surface_material_override/0 = ExtResource("4_timber")
 
 [node name="WindowGlassStreetRightGround" type="MeshInstance3D" parent="."]
-position = Vector3(8.15, 7.2, -3.5)
+position = Vector3(8.01, 7.2, -3.5)
 rotation = Vector3(0, -1.5708, 0)
 mesh = SubResource("WindowGlassMesh")
 surface_material_override/0 = ExtResource("5_glass")
 
 [node name="WindowFrameStreetRightGroundFar" type="MeshInstance3D" parent="."]
-position = Vector3(8.08, 7.2, 3.5)
+position = Vector3(8.0, 7.2, 3.5)
 rotation = Vector3(0, -1.5708, 0)
 mesh = SubResource("WindowFrameMesh")
 surface_material_override/0 = ExtResource("4_timber")
 
 [node name="WindowGlassStreetRightGroundFar" type="MeshInstance3D" parent="."]
-position = Vector3(8.15, 7.2, 3.5)
+position = Vector3(8.01, 7.2, 3.5)
 rotation = Vector3(0, -1.5708, 0)
 mesh = SubResource("WindowGlassMesh")
+surface_material_override/0 = ExtResource("5_glass")
+
+
+[node name="WindowFrameArchLeft" type="MeshInstance3D" parent="."]
+position = Vector3(-4.5, 19.4, -7)
+scale = Vector3(1, 1, 0.16)
+mesh = SubResource("WindowFrameArchMesh")
+surface_material_override/0 = ExtResource("4_timber")
+
+[node name="WindowGlassArchLeft" type="MeshInstance3D" parent="."]
+position = Vector3(-4.5, 19.32, -7.01)
+scale = Vector3(1, 1, 0.16)
+mesh = SubResource("WindowGlassArchMesh")
+surface_material_override/0 = ExtResource("5_glass")
+
+[node name="WindowFrameArchRight" type="MeshInstance3D" parent="."]
+position = Vector3(4.5, 19.4, -7)
+scale = Vector3(1, 1, 0.16)
+mesh = SubResource("WindowFrameArchMesh")
+surface_material_override/0 = ExtResource("4_timber")
+
+[node name="WindowGlassArchRight" type="MeshInstance3D" parent="."]
+position = Vector3(4.5, 19.32, -7.01)
+scale = Vector3(1, 1, 0.16)
+mesh = SubResource("WindowGlassArchMesh")
+surface_material_override/0 = ExtResource("5_glass")
+
+[node name="WindowFrameArchStreetLeftNear" type="MeshInstance3D" parent="."]
+position = Vector3(-8, 19.4, -3.5)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(1, 1, 0.16)
+mesh = SubResource("WindowFrameArchMesh")
+surface_material_override/0 = ExtResource("4_timber")
+
+[node name="WindowGlassArchStreetLeftNear" type="MeshInstance3D" parent="."]
+position = Vector3(-8.01, 19.32, -3.5)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(1, 1, 0.16)
+mesh = SubResource("WindowGlassArchMesh")
+surface_material_override/0 = ExtResource("5_glass")
+
+[node name="WindowFrameArchStreetLeftFar" type="MeshInstance3D" parent="."]
+position = Vector3(-8, 19.4, 3.5)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(1, 1, 0.16)
+mesh = SubResource("WindowFrameArchMesh")
+surface_material_override/0 = ExtResource("4_timber")
+
+[node name="WindowGlassArchStreetLeftFar" type="MeshInstance3D" parent="."]
+position = Vector3(-8.01, 19.32, 3.5)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(1, 1, 0.16)
+mesh = SubResource("WindowGlassArchMesh")
+surface_material_override/0 = ExtResource("5_glass")
+
+[node name="WindowFrameArchStreetRightNear" type="MeshInstance3D" parent="."]
+position = Vector3(8, 19.4, -3.5)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1, 1, 0.16)
+mesh = SubResource("WindowFrameArchMesh")
+surface_material_override/0 = ExtResource("4_timber")
+
+[node name="WindowGlassArchStreetRightNear" type="MeshInstance3D" parent="."]
+position = Vector3(8.01, 19.32, -3.5)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1, 1, 0.16)
+mesh = SubResource("WindowGlassArchMesh")
+surface_material_override/0 = ExtResource("5_glass")
+
+[node name="WindowFrameArchStreetRightFar" type="MeshInstance3D" parent="."]
+position = Vector3(8, 19.4, 3.5)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1, 1, 0.16)
+mesh = SubResource("WindowFrameArchMesh")
+surface_material_override/0 = ExtResource("4_timber")
+
+[node name="WindowGlassArchStreetRightFar" type="MeshInstance3D" parent="."]
+position = Vector3(8.01, 19.32, 3.5)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1, 1, 0.16)
+mesh = SubResource("WindowGlassArchMesh")
+surface_material_override/0 = ExtResource("5_glass")
+
+[node name="WindowFrameArchStreetLeftGround" type="MeshInstance3D" parent="."]
+position = Vector3(-8, 7.8, -3.5)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(1, 1, 0.16)
+mesh = SubResource("WindowFrameArchMesh")
+surface_material_override/0 = ExtResource("4_timber")
+
+[node name="WindowGlassArchStreetLeftGround" type="MeshInstance3D" parent="."]
+position = Vector3(-8.01, 7.72, -3.5)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(1, 1, 0.16)
+mesh = SubResource("WindowGlassArchMesh")
+surface_material_override/0 = ExtResource("5_glass")
+
+[node name="WindowFrameArchStreetLeftGroundFar" type="MeshInstance3D" parent="."]
+position = Vector3(-8, 7.8, 3.5)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(1, 1, 0.16)
+mesh = SubResource("WindowFrameArchMesh")
+surface_material_override/0 = ExtResource("4_timber")
+
+[node name="WindowGlassArchStreetLeftGroundFar" type="MeshInstance3D" parent="."]
+position = Vector3(-8.01, 7.72, 3.5)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(1, 1, 0.16)
+mesh = SubResource("WindowGlassArchMesh")
+surface_material_override/0 = ExtResource("5_glass")
+
+[node name="WindowFrameArchStreetRightGround" type="MeshInstance3D" parent="."]
+position = Vector3(8, 7.8, -3.5)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1, 1, 0.16)
+mesh = SubResource("WindowFrameArchMesh")
+surface_material_override/0 = ExtResource("4_timber")
+
+[node name="WindowGlassArchStreetRightGround" type="MeshInstance3D" parent="."]
+position = Vector3(8.01, 7.72, -3.5)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1, 1, 0.16)
+mesh = SubResource("WindowGlassArchMesh")
+surface_material_override/0 = ExtResource("5_glass")
+
+[node name="WindowFrameArchStreetRightGroundFar" type="MeshInstance3D" parent="."]
+position = Vector3(8, 7.8, 3.5)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1, 1, 0.16)
+mesh = SubResource("WindowFrameArchMesh")
+surface_material_override/0 = ExtResource("4_timber")
+
+[node name="WindowGlassArchStreetRightGroundFar" type="MeshInstance3D" parent="."]
+position = Vector3(8.01, 7.72, 3.5)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1, 1, 0.16)
+mesh = SubResource("WindowGlassArchMesh")
 surface_material_override/0 = ExtResource("5_glass")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]

@@ -1,3 +1,24 @@
+## [0.1.4] - 2026-12-26
+
+### Humanoid proportions
+- Replaced the capsule-stack silhouette with a slim low-poly humanoid using tapered chest, waist, pelvis, upper-arm, forearm, thigh, and calf meshes.
+- Added a distinct neck, smaller shaped head, hair cap and side tufts, articulated hands, tall dark boot uppers, and clearer hip/leg separation.
+- Reduced ODM gas canisters and thigh utility pods and tucked them close to the hips and outer thighs.
+- Preserved all anatomical joint pivots, the local +Z forward axis, the proven walk/run/jump animation equations, and gait regression coverage.
+
+### Joystick walk/run control
+- Removed the SPRINT toggle and its touch-region handling completely.
+- Set joystick auto-run to WALK below 45% magnitude and RUN from 45% to 100%; the virtual stick reaches magnitude 1.0 at its visible travel limit.
+- Kept the WALK/RUN speed HUD and JUMP button. Walk remains 3.0 m/s and run remains 8.0 m/s.
+
+### Building windows
+- Replaced capsule/pill windows with rectangular glass panes and shallow arched caps.
+- Recessed window frame and glass geometry to sit flush with street-facing and side facades.
+
+### Build
+- Bumped Android app version to 0.1.4 / version code 7 and updated the APK artifact name.
+- Kept Godot 4.8, Android Compatibility renderer, and original procedural assets.
+
 ## [0.1.3] - 2026-12-26
 
 ### Character facing and gait
