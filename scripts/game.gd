@@ -3,7 +3,6 @@ extends Node3D
 const CHARACTER_SCENE: PackedScene = preload("res://scenes/character.tscn")
 const BUILDING_SCENE: PackedScene = preload("res://scenes/building.tscn")
 const GROUND_MATERIAL: ShaderMaterial = preload("res://assets/materials/ground.tres")
-const ROOF_MATERIAL: ShaderMaterial = preload("res://assets/materials/building_roof.tres")
 const DISTANT_STONE_MATERIAL: ShaderMaterial = preload("res://assets/materials/distant_stone.tres")
 
 var _player: CharacterBody3D
@@ -146,11 +145,11 @@ func _setup_camera() -> void:
 
 	var spring_arm := SpringArm3D.new()
 	spring_arm.name = "SpringArm3D"
-	spring_arm.spring_length = 6.4
-	spring_arm.margin = 0.35
+	spring_arm.spring_length = 6.0
+	spring_arm.margin = 0.5
 	spring_arm.collision_mask = 1
 	var camera_sweep := SphereShape3D.new()
-	camera_sweep.radius = 0.28
+	camera_sweep.radius = 0.30
 	spring_arm.shape = camera_sweep
 	_camera_pivot.add_child(spring_arm)
 
@@ -158,10 +157,11 @@ func _setup_camera() -> void:
 	camera.name = "FollowCamera"
 	camera.current = true
 	camera.fov = 68.0
-	camera.near = 0.08
+	camera.near = 0.05
 	spring_arm.add_child(camera)
 
 	_player.call("configure_camera", _camera_pivot)
+	print("CAMERA_SPRING_ARM_READY mask=%d margin=%.2f length=%.1f" % [spring_arm.collision_mask, spring_arm.margin, spring_arm.spring_length])
 
 
 func _setup_touch_hud() -> void:
@@ -176,7 +176,7 @@ func _setup_touch_hud() -> void:
 
 	var hint := Label.new()
 	hint.name = "MovementHint"
-	hint.text = "Phase 1A.1 — District walk\nLeft: walk / full tilt: run  •  Right: orbit up and down"
+	hint.text = "Phase 1A.2b — Articulated cadet\nLeft: walk / full tilt: run  •  Right: orbit up and down"
 	hint.position = Vector2(26.0, 20.0)
 	hint.size = Vector2(620.0, 64.0)
 	hint.add_theme_color_override("font_color", Color(0.93, 0.95, 0.97, 0.94))
