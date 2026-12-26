@@ -17,6 +17,7 @@ var _time: float = 0.0
 var _motion_intensity: float = 0.0
 var _is_running: bool = false
 var _is_airborne: bool = false
+var is_running: bool = false
 
 
 func set_motion_intensity(value: float) -> void:
@@ -27,6 +28,7 @@ func set_motion_state(intensity: float, running: bool, airborne: bool) -> void:
 	_motion_intensity = clampf(intensity, 0.0, 1.0)
 	_is_running = running
 	_is_airborne = airborne
+	is_running = running
 
 
 func _process(delta: float) -> void:
@@ -54,8 +56,8 @@ func _process(delta: float) -> void:
 
 	_upper_arm_l.rotation.x = -0.04 + idle_arm + stride * 0.62 - jump_pose * 0.82
 	_upper_arm_r.rotation.x = 0.04 - idle_arm - stride * 0.62 - jump_pose * 0.82
-	_upper_arm_l.rotation.z = lerpf(_upper_arm_l.rotation.z, -0.10, 0.12)
-	_upper_arm_r.rotation.z = lerpf(_upper_arm_r.rotation.z, 0.10, 0.12)
+	_upper_arm_l.rotation.z = -0.10
+	_upper_arm_r.rotation.z = 0.10
 	_forearm_l.rotation.x = -0.12 - stride * 0.22 - jump_pose * 0.22
 	_forearm_r.rotation.x = -0.12 + stride * 0.22 - jump_pose * 0.22
 	_thigh_l.rotation.x = stride * 0.72 + idle_leg + jump_pose * 0.38
