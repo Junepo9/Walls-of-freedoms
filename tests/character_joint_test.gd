@@ -78,10 +78,11 @@ func _run_test() -> void:
 		if absf(upper_l.rotation.x) > 0.25 and absf(shoulder_l.rotation.x) > 0.15:
 			if upper_l.rotation.x * shoulder_l.rotation.x < 0.0:
 				opposite_arm_phase_seen = true
-		if elbow_l.rotation.x < -0.20 and elbow_l.to_local(hand_l.global_position).z > 0.03:
+		var forearm_forward := visual.global_basis.inverse() * (hand_l.global_position - elbow_l.global_position)
+		if elbow_l.rotation.x < -0.20 and forearm_forward.z > 0.03:
 			elbows_fold_forward = true
-		_expect(run_peak > walk_peak * 1.5, "Run stride must exceed walk stride by a clear margin")
 		_expect(visual.rotation.length() < 0.01, "Visual root rotation must remain zero during run")
+	_expect(run_peak > walk_peak * 1.5, "Run stride must exceed walk stride by a clear margin")
 	_expect(forward_foot_seen, "Forward upper-leg swing must move the foot toward local +Z")
 	_expect(backward_knee_bend_seen, "Knee must fold the shin backward toward local -Z")
 	_expect(opposite_arm_phase_seen, "Each shoulder must swing opposite its same-side upper leg")

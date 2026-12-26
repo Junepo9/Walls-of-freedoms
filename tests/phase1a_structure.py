@@ -36,16 +36,16 @@ def main() -> None:
         '[node name="FootL" type="Node3D" parent="Visual/Pelvis/HipL/UpperLegL/KneeL"]',
     ):
         assert node in character, f"Joint hierarchy missing: {node}"
-    assert 'position = Vector3(0, -0.035, 0.075)' in character, "Foot toe must point +Z"
+    assert character.count('position = Vector3(0, -0.035, 0.075)') == 2, "Both feet must point +Z"
 
     visual = read("scripts/character_visual.gd")
     for token in (
         "rotation = Vector3.ZERO",
         "_shoulder_l.rotation.x = -stride",
-        "_shoulder_r.rotation.x = opposite_stride",
+        "_shoulder_r.rotation.x = stride * 0.62",
         "_upper_leg_l.rotation.x = stride",
         "_upper_leg_r.rotation.x = opposite_stride",
-        "_torso.rotation.x = 0.16",
+        "_torso.rotation.x = (0.16 * _motion_intensity if _is_running else 0.0)",
         "jump",
     ):
         assert token in visual, f"Articulation convention missing: {token}"
@@ -62,7 +62,9 @@ def main() -> None:
     for node in ("BuildingBody", "StoneBase", "RoofSlopeLeft", "RoofSlopeRight",
                  "RoofRidge", "Chimney", "WindowFrameStreetLeftNear",
                  "WindowFrameStreetRightNear", "WindowFrameStreetLeftGround",
-                 "WindowFrameStreetRightGround"):
+                 "WindowFrameStreetRightGround", "WindowFrameStreetLeftGroundFar",
+                 "WindowFrameStreetRightGroundFar", "TimberFacadeBeamUpper",
+                 "TimberFacadeBeamLower"):
         assert f'name="{node}"' in building, f"District node missing: {node}"
     timber = building.split('[sub_resource type="BoxMesh" id="TimberBeamMesh"]', 1)[1].split("\n\n", 1)[0]
     assert "Vector3(14.4, 0.24, 0.22)" in timber, "Timber should be horizontal, not vertical"
@@ -82,7 +84,7 @@ def main() -> None:
     print("BUILDING_MATERIALS_OK: " + ", ".join(checks))
 
     game = read("scripts/game.gd")
-    for token in ("SPRINT: OFF", "WALK", "RUN", "get_movement_mode()"):
+    for token in ("SPRINT: OFF", "MovementModeLabel", "WALK", "RUN", "get_movement_mode"):
         assert token in game, f"Run HUD missing: {token}"
     controller = read("scripts/player_controller.gd")
     for token in (

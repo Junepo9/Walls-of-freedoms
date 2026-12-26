@@ -1,3 +1,25 @@
+## [0.1.3] - 2026-12-26
+
+### Character facing and gait
+- Standardized the procedural cadet's forward axis to local +Z and aligned CharacterBody yaw with the movement direction.
+- Counter-swung each shoulder against its same-side upper leg; corrected elbow flexion to fold the forearm forward.
+- Kept knee flexion behind the thigh, corrected the jump thighs to tuck forward, and changed running torso lean to the forward direction.
+- Turned boot toes toward +Z and kept the Visual root fixed without whole-body wobble.
+- Added direction-aware physics regression checks for forward foot travel, backward knee hinge, opposite arm phase, forward elbow fold, jump pose, facing, and walk/run stride separation.
+
+### Walk/run input and HUD
+- Set walk speed to 3.0 m/s and run speed to 8.0 m/s.
+- Lowered the auto-run joystick threshold to 0.48 and added an explicit SPRINT toggle beside JUMP.
+- Added a live WALK/RUN mode and selected speed display; running uses a faster, longer stride, stronger knee lift, bent elbows, forward torso lean, and a small FOV increase.
+
+### District timber and windows
+- Replaced protruding vertical timber poles with flush horizontal facade and side-wall beams.
+- Narrowed the arched window meshes and added ground-floor street-facing window pairs on both sides.
+
+### Performance and scope
+- Retained Godot 4.8, Android Compatibility renderer, and procedural low-poly assets for the Huawei 9S target.
+- No downloaded models, paid services, copyrighted franchise assets, combat, or enemies.
+
 # Changelog
 
 All notable changes to this project are documented here.

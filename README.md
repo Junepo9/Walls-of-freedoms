@@ -2,9 +2,9 @@
 
 **An unofficial fan tribute inspired by Attack on Titan**
 
-**Current version:** 0.1.2 — articulated character, camera collision, and warm district visual pass.
+**Current version:** 0.1.3 — forward-facing cadet gait, sprint toggle, and old-district facade cleanup.
 
-Walls of Freedom is an Android-only Godot 4.8 project. Phase 1A.2b replaces the loose primitive animation with a true procedural joint hierarchy, tightens camera collision, and applies direct warm StandardMaterial3D assignments to the old-district buildings. The project remains a small playable blockout, not a complete game.
+Walls of Freedom is an Android-only Godot 4.8 project. Phase 1A.2c corrects the procedural cadet's +Z-facing rig convention, walk/run controls, and timber/window details. The project remains a small playable blockout, not a complete game.
 
 **Repository:** https://github.com/Junepo9/Walls-of-freedoms
 
@@ -16,18 +16,19 @@ Walls of Freedom is an Android-only Godot 4.8 project. Phase 1A.2b replaces the 
 
 ## Controls
 
-- **Left virtual joystick:** walk at 3.5 m/s; push beyond 65% deflection to run at 8 m/s.
+- **Left virtual joystick:** walk at 3.0 m/s. A 48% deflection also requests run.
 - **Right-side drag:** orbit the follow camera horizontally and vertically.
+- **SPRINT toggle:** switches between WALK and RUN at any joystick deflection.
 - **JUMP button:** jump.
 - **Desktop preview:** WASD or arrow keys to move, Shift to run, right mouse drag to orbit, and Space to jump.
 
-## Phase 1A.2b implementation
+## Phase 1A.2c implementation
 
-The cadet uses a real transform hierarchy: pelvis → torso → head; torso → shoulders → elbows → hands; pelvis → hip pivots → upper legs → knees → lower legs → feet. Limb meshes are offset below their pivots, and the gait runs in physics processing. Idle keeps the legs planted; walk and run use opposite arm/leg phases; running bends the elbows and lifts the knees; jumping tucks both knees. Only the torso leans. The Visual root remains unrotated, and a dedicated GDScript regression test checks those invariants.
+The cadet's authored forward direction is local +Z. CharacterBody yaw points that axis along the movement vector. Shoulder pivots counter-swing against their same-side hips; positive knee X folds the shin backward, while negative elbow X folds the hand forward. The jump pose moves the thighs and arms forward while bending the knees. Only the torso leans forward during running; the Visual root remains unrotated.
 
 The ten-building street canyon uses direct StandardMaterial3D surface overrides: warm ochre plaster, weathered dark stone, terracotta roof tiles, dark oak timber, and dark window glass. Facades have visible stone bases, timber beams, paired arched windows, pitched roof slopes, ridge caps, and chimneys.
 
-The follow camera uses a 6 m SpringArm3D with a 0.5 m sweep margin, building collision mask, player exclusion, and a 0.05 m near plane. A periodic overlap query warns if the camera enters an anchorable building collider.
+The follow camera retains its 6 m SpringArm3D, 0.5 m sweep margin, building collision mask, player exclusion, and 0.05 m near plane. Walking is 3.0 m/s; running is 8.0 m/s with a longer, faster stride, stronger knee lift, forward torso lean, and a subtle FOV increase. The HUD displays WALK/RUN and the selected speed, and the SPRINT toggle removes dependence on joystick reach.
 
 All geometry and materials are procedural/original. No paid 3D service, downloaded model, copyrighted franchise asset, or cloud export is required.
 
@@ -35,7 +36,7 @@ All geometry and materials are procedural/original. No paid 3D service, download
 
 The Android APK Build workflow runs on pushes to main, version tags (v*), and manual dispatch. It imports the project, validates structure and material assignments, runs the articulated-character physics regression test, performs a headless scene startup test, then exports the debug APK.
 
-A successful run uploads walls-of-freedom-v0.1.2-apk, containing walls-of-freedom-v0.1.2.apk. Version-tag builds also attach the APK to a GitHub Release.
+A successful run uploads walls-of-freedom-v0.1.3-apk, containing walls-of-freedom-v0.1.3.apk. Version-tag builds also attach the APK to a GitHub Release.
 
 The tester only needs the APK; Godot Editor and Android Studio are not required on the phone. This is a debug-signed APK intended for testing, not store distribution.
 
