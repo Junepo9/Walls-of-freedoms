@@ -11,6 +11,8 @@ var _hud: Control
 var _joystick_base: Panel
 var _joystick_knob: Panel
 var _jump_button: Button
+var _sprint_button: Button
+var _mode_label: Label
 
 
 func _ready() -> void:
@@ -30,6 +32,10 @@ func _process(_delta: float) -> void:
 	if is_instance_valid(_player) and is_instance_valid(_joystick_base) and is_instance_valid(_joystick_knob):
 		var stick: Vector2 = _player.call("get_joystick_direction")
 		_joystick_knob.position = _joystick_base.position + Vector2(36.0, 36.0) + stick * 29.0
+		if is_instance_valid(_mode_label):
+			var mode: String = _player.call("get_movement_mode")
+			var speed: float = _player.call("get_selected_move_speed")
+			_mode_label.text = "%s  •  %.1f m/s" % [mode, speed]
 
 
 func _setup_environment() -> void:
@@ -176,12 +182,21 @@ func _setup_touch_hud() -> void:
 
 	var hint := Label.new()
 	hint.name = "MovementHint"
-	hint.text = "Phase 1A.2b — Articulated cadet\nLeft: walk / full tilt: run  •  Right: orbit up and down"
+	hint.text = "Phase 1A.2c — Cadet movement\nLeft: move  •  RUN: sprint toggle  •  Right: camera orbit"
 	hint.position = Vector2(26.0, 20.0)
 	hint.size = Vector2(620.0, 64.0)
 	hint.add_theme_color_override("font_color", Color(0.93, 0.95, 0.97, 0.94))
 	hint.add_theme_font_size_override("font_size", 19)
 	_hud.add_child(hint)
+
+	_mode_label = Label.new()
+	_mode_label.name = "MovementModeLabel"
+	_mode_label.position = Vector2(28.0, 86.0)
+	_mode_label.size = Vector2(320.0, 36.0)
+	_mode_label.text = "WALK  •  3.0 m/s"
+	_mode_label.add_theme_color_override("font_color", Color(0.98, 0.91, 0.72))
+	_mode_label.add_theme_font_size_override("font_size", 24)
+	_hud.add_child(_mode_label)
 
 	_joystick_base = Panel.new()
 	_joystick_base.name = "JoystickBase"
@@ -223,6 +238,25 @@ func _setup_touch_hud() -> void:
 	_jump_button.pressed.connect(Callable(_player, "request_jump"))
 	_hud.add_child(_jump_button)
 
+	_sprint_button = Button.new()
+	_sprint_button.name = "SprintButton"
+	_sprint_button.text = "SPRINT: OFF"
+	_sprint_button.size = Vector2(142.0, 76.0)
+	_sprint_button.toggle_mode = true
+	_sprint_button.focus_mode = Control.FOCUS_NONE
+	_sprint_button.add_theme_font_size_override("font_size", 18)
+	_sprint_button.add_theme_color_override("font_color", Color(0.98, 0.94, 0.84))
+	var sprint_style := StyleBoxFlat.new()
+	sprint_style.bg_color = Color(0.30, 0.25, 0.14, 0.90)
+	sprint_style.border_color = Color(0.87, 0.77, 0.53, 0.82)
+	sprint_style.set_border_width_all(2)
+	sprint_style.set_corner_radius_all(16)
+	_sprint_button.add_theme_stylebox_override("normal", sprint_style)
+	_sprint_button.add_theme_stylebox_override("hover", sprint_style)
+	_sprint_button.add_theme_stylebox_override("pressed", sprint_style)
+	_sprint_button.toggled.connect(_on_sprint_toggled)
+	_hud.add_child(_sprint_button)
+
 
 func _layout_touch_hud() -> void:
 	if _hud == null:
@@ -232,3 +266,9 @@ func _layout_touch_hud() -> void:
 	_joystick_base.position = Vector2(32.0, size.y - 178.0)
 	_joystick_knob.position = _joystick_base.position + Vector2(36.0, 36.0)
 	_jump_button.position = Vector2(size.x - 174.0, size.y - 112.0)
+	_sprint_button.position = Vector2(size.x - 330.0, size.y - 112.0)
+
+
+func _on_sprint_toggled(enabled: bool) -> void:
+	_player.call("set_sprint_enabled", enabled)
+	_sprint_button.text = "SPRINT: ON" if enabled else "SPRINT: OFF"

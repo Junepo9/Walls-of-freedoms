@@ -202,7 +202,7 @@ material_override = ExtResource("3_pants")
 position = Vector3(0, -0.40, 0)
 
 [node name="FootMesh" type="MeshInstance3D" parent="Visual/Pelvis/HipL/UpperLegL/KneeL/FootL"]
-position = Vector3(0, -0.035, -0.075)
+position = Vector3(0, -0.035, 0.075)
 mesh = SubResource("FootMesh")
 material_override = ExtResource("7_boots")
 
@@ -233,6 +233,6 @@ material_override = ExtResource("3_pants")
 position = Vector3(0, -0.40, 0)
 
 [node name="FootMesh" type="MeshInstance3D" parent="Visual/Pelvis/HipR/UpperLegR/KneeR/FootR"]
-position = Vector3(0, -0.035, -0.075)
+position = Vector3(0, -0.035, 0.075)
 mesh = SubResource("FootMesh")
 material_override = ExtResource("7_boots")
