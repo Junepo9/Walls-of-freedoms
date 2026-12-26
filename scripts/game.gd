@@ -215,7 +215,7 @@ func _setup_touch_hud() -> void:
 	_jump_button.add_theme_stylebox_override("normal", button_style)
 	_jump_button.add_theme_stylebox_override("hover", button_style)
 	_jump_button.add_theme_stylebox_override("pressed", button_style)
-	_jump_button.pressed.connect(_player.request_jump)
+	_jump_button.pressed.connect(Callable(_player, "request_jump"))
 	_hud.add_child(_jump_button)
 
 
