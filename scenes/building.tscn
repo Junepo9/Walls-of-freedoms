@@ -1,23 +1,43 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=15 format=3]
 
-[ext_resource type="ShaderMaterial" path="res://assets/materials/building_wall.tres" id="1_wall"]
-[ext_resource type="ShaderMaterial" path="res://assets/materials/building_roof.tres" id="2_roof"]
-[ext_resource type="ShaderMaterial" path="res://assets/materials/distant_stone.tres" id="3_stone"]
+[ext_resource type="StandardMaterial3D" path="res://assets/materials/plaster_warm.tres" id="1_plaster"]
+[ext_resource type="StandardMaterial3D" path="res://assets/materials/stone_base_warm.tres" id="2_stone"]
+[ext_resource type="StandardMaterial3D" path="res://assets/materials/roof_terracotta.tres" id="3_roof"]
+[ext_resource type="StandardMaterial3D" path="res://assets/materials/timber_dark.tres" id="4_timber"]
+[ext_resource type="StandardMaterial3D" path="res://assets/materials/window_glass_warm.tres" id="5_glass"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_building"]
-size = Vector3(18.0, 37.0, 16.5)
+[sub_resource type="BoxShape3D" id="BuildingCollision"]
+size = Vector3(18.0, 40.0, 16.5)
 
-[sub_resource type="BoxMesh" id="BoxMesh_building_body"]
+[sub_resource type="BoxMesh" id="BuildingBodyMesh"]
 size = Vector3(16, 32, 14)
 
-[sub_resource type="BoxMesh" id="BoxMesh_roof_slope"]
+[sub_resource type="BoxMesh" id="StoneBaseMesh"]
+size = Vector3(16.15, 2.5, 14.15)
+
+[sub_resource type="BoxMesh" id="RoofSlopeMesh"]
 size = Vector3(9.4, 0.62, 15.8)
 
-[sub_resource type="BoxMesh" id="BoxMesh_chimney"]
+[sub_resource type="BoxMesh" id="RoofRidgeMesh"]
+size = Vector3(0.48, 0.52, 16.0)
+
+[sub_resource type="BoxMesh" id="ChimneyMesh"]
 size = Vector3(1.0, 3.8, 1.0)
 
-[sub_resource type="BoxMesh" id="BoxMesh_roof_ridge"]
-size = Vector3(0.42, 0.48, 16.0)
+[sub_resource type="CapsuleMesh" id="WindowFrameMesh"]
+radius = 0.58
+height = 2.35
+radial_segments = 8
+rings = 4
+
+[sub_resource type="CapsuleMesh" id="WindowGlassMesh"]
+radius = 0.43
+height = 2.08
+radial_segments = 8
+rings = 4
+
+[sub_resource type="BoxMesh" id="TimberBeamMesh"]
+size = Vector3(0.28, 31.0, 0.22)
 
 [node name="Building" type="StaticBody3D" groups=["anchorable"]]
 collision_layer = 1
@@ -25,31 +45,66 @@ collision_mask = 1
 
 [node name="BuildingBody" type="MeshInstance3D" parent="."]
 position = Vector3(0, 16, 0)
-mesh = SubResource("BoxMesh_building_body")
-material_override = ExtResource("1_wall")
+mesh = SubResource("BuildingBodyMesh")
+surface_material_override/0 = ExtResource("1_plaster")
+
+[node name="StoneBase" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.25, 0)
+mesh = SubResource("StoneBaseMesh")
+surface_material_override/0 = ExtResource("2_stone")
+
+[node name="TimberBeamLeft" type="MeshInstance3D" parent="."]
+position = Vector3(-7.35, 16, -7.14)
+mesh = SubResource("TimberBeamMesh")
+surface_material_override/0 = ExtResource("4_timber")
+
+[node name="TimberBeamRight" type="MeshInstance3D" parent="."]
+position = Vector3(7.35, 16, -7.14)
+mesh = SubResource("TimberBeamMesh")
+surface_material_override/0 = ExtResource("4_timber")
 
 [node name="RoofSlopeLeft" type="MeshInstance3D" parent="."]
 position = Vector3(-4.25, 34.25, 0)
 rotation = Vector3(0, 0, -0.49)
-mesh = SubResource("BoxMesh_roof_slope")
-material_override = ExtResource("2_roof")
+mesh = SubResource("RoofSlopeMesh")
+surface_material_override/0 = ExtResource("3_roof")
 
 [node name="RoofSlopeRight" type="MeshInstance3D" parent="."]
 position = Vector3(4.25, 34.25, 0)
 rotation = Vector3(0, 0, 0.49)
-mesh = SubResource("BoxMesh_roof_slope")
-material_override = ExtResource("2_roof")
+mesh = SubResource("RoofSlopeMesh")
+surface_material_override/0 = ExtResource("3_roof")
 
 [node name="RoofRidge" type="MeshInstance3D" parent="."]
 position = Vector3(0, 36.55, 0)
-mesh = SubResource("BoxMesh_roof_ridge")
-material_override = ExtResource("2_roof")
+mesh = SubResource("RoofRidgeMesh")
+surface_material_override/0 = ExtResource("3_roof")
 
 [node name="Chimney" type="MeshInstance3D" parent="."]
 position = Vector3(-4.3, 35.7, -3.2)
-mesh = SubResource("BoxMesh_chimney")
-material_override = ExtResource("3_stone")
+mesh = SubResource("ChimneyMesh")
+surface_material_override/0 = ExtResource("2_stone")
+
+[node name="WindowFrameLeft" type="MeshInstance3D" parent="."]
+position = Vector3(-4.5, 18.8, -7.12)
+mesh = SubResource("WindowFrameMesh")
+surface_material_override/0 = ExtResource("4_timber")
+
+[node name="WindowGlassLeft" type="MeshInstance3D" parent="."]
+position = Vector3(-4.5, 18.8, -7.19)
+mesh = SubResource("WindowGlassMesh")
+surface_material_override/0 = ExtResource("5_glass")
+
+[node name="WindowFrameRight" type="MeshInstance3D" parent="."]
+position = Vector3(4.5, 18.8, -7.12)
+mesh = SubResource("WindowFrameMesh")
+surface_material_override/0 = ExtResource("4_timber")
+
+[node name="WindowGlassRight" type="MeshInstance3D" parent="."]
+position = Vector3(4.5, 18.8, -7.19)
+mesh = SubResource("WindowGlassMesh")
+surface_material_override/0 = ExtResource("5_glass")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-position = Vector3(0, 18.5, 0)
-shape = SubResource("BoxShape3D_building")
+position = Vector3(0, 20, 0)
+shape = SubResource("BuildingCollision")
