@@ -36,8 +36,8 @@ def main() -> None:
     project = read("project.godot")
     assert 'run/main_scene="res://scenes/game.tscn"' in project
     assert 'renderer/rendering_method.mobile="gl_compatibility"' in project
-    assert "display/window/size/viewport_width=1280" in project
-    assert "display/window/size/viewport_height=720" in project
+    assert "window/size/viewport_width=1280" in project
+    assert "window/size/viewport_height=720" in project
 
     character = read("scenes/character.tscn")
     for node_name in (
