@@ -9,12 +9,12 @@ extends Node3D
 @onready var _shoulder_r: Node3D = $Pelvis/Torso/ShoulderR
 @onready var _elbow_l: Node3D = $Pelvis/Torso/ShoulderL/ElbowL
 @onready var _elbow_r: Node3D = $Pelvis/Torso/ShoulderR/ElbowR
-@onready var _hip_l: Node3D = $Pelvis/HipL
-@onready var _hip_r: Node3D = $Pelvis/HipR
-@onready var _knee_l: Node3D = $Pelvis/HipL/KneeL
-@onready var _knee_r: Node3D = $Pelvis/HipR/KneeR
-@onready var _foot_l: Node3D = $Pelvis/HipL/KneeL/FootL
-@onready var _foot_r: Node3D = $Pelvis/HipR/KneeR/FootR
+@onready var _upper_leg_l: Node3D = $Pelvis/HipL/UpperLegL
+@onready var _upper_leg_r: Node3D = $Pelvis/HipR/UpperLegR
+@onready var _knee_l: Node3D = $Pelvis/HipL/UpperLegL/KneeL
+@onready var _knee_r: Node3D = $Pelvis/HipR/UpperLegR/KneeR
+@onready var _foot_l: Node3D = $Pelvis/HipL/UpperLegL/KneeL/FootL
+@onready var _foot_r: Node3D = $Pelvis/HipR/UpperLegR/KneeR/FootR
 
 var _time: float = 0.0
 var _motion_intensity: float = 0.0
@@ -46,7 +46,7 @@ func _physics_process(delta: float) -> void:
 	var idle_sway := sin(_time * 0.8) * 0.025
 	var jump := 1.0 if _is_airborne else 0.0
 
-	# The Visual root is deliberately never rotated; only the torso leans.
+	# The Visual root remains fixed; only the torso leans and articulated joints rotate.
 	rotation = Vector3.ZERO
 	position = Vector3.ZERO
 	_pelvis.position.y = 0.99 + absf(stride) * (0.035 if _is_running else 0.015)
@@ -61,11 +61,11 @@ func _physics_process(delta: float) -> void:
 	_shoulder_r.rotation.x = opposite_stride * 0.58 - 0.72 * jump
 	_shoulder_l.rotation.z = -0.10
 	_shoulder_r.rotation.z = 0.10
-	_elbow_l.rotation.x = (-0.08 - maxf(0.0, -stride) * (0.72 if _is_running else 0.24)) - 0.12 * jump
-	_elbow_r.rotation.x = (-0.08 - maxf(0.0, -opposite_stride) * (0.72 if _is_running else 0.24)) - 0.12 * jump
+	_elbow_l.rotation.x = -0.08 - maxf(0.0, -stride) * (0.72 if _is_running else 0.24) - 0.12 * jump
+	_elbow_r.rotation.x = -0.08 - maxf(0.0, -opposite_stride) * (0.72 if _is_running else 0.24) - 0.12 * jump
 
-	_hip_l.rotation.x = stride + 0.28 * jump
-	_hip_r.rotation.x = opposite_stride + 0.28 * jump
+	_upper_leg_l.rotation.x = stride + 0.28 * jump
+	_upper_leg_r.rotation.x = opposite_stride + 0.28 * jump
 	_knee_l.rotation.x = maxf(0.0, -stride) * (0.92 if _is_running else 0.38) + 0.34 * jump
 	_knee_r.rotation.x = maxf(0.0, -opposite_stride) * (0.92 if _is_running else 0.38) + 0.34 * jump
 	_foot_l.rotation.x = -_knee_l.rotation.x * 0.35
@@ -76,8 +76,8 @@ func get_joint_debug_state() -> Dictionary:
 	return {
 		"visual_rotation": rotation,
 		"torso_rotation": _torso.rotation,
-		"hip_l_rotation": _hip_l.rotation,
-		"hip_r_rotation": _hip_r.rotation,
+		"upper_leg_l_rotation": _upper_leg_l.rotation,
+		"upper_leg_r_rotation": _upper_leg_r.rotation,
 		"knee_l_rotation": _knee_l.rotation,
 		"knee_r_rotation": _knee_r.rotation,
 	}
