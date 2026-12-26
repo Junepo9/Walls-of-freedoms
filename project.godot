@@ -1,17 +1,18 @@
 ; Engine configuration file.
-; Godot 4.8-stable project — Phase 0 foundation.
+; Godot 4.8-stable project — Phase 1A procedural walkable blockout.
 
 config_version=5
 
 [application]
 
 config/name="Walls of Freedom"
-run/main_scene="res://main.tscn"
+run/main_scene="res://scenes/game.tscn"
 
 [display]
 
 window/size/viewport_width=1280
 window/size/viewport_height=720
+window/handheld/orientation=0
 window/stretch/mode="canvas_items"
 
 [rendering]
