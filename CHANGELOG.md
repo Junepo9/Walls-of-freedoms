@@ -2,6 +2,20 @@
 
 All notable changes to this project are documented here.
 
+## [0.1.1] - 2026-12-26
+
+### Fixed
+- Replaced the flat modern-grey building treatment with warm plaster facades, darker stone bases, procedural narrow arched windows, timber-beam accents, pitched tiled roofs, ridge caps, and chimneys.
+- Kept the street canyon footprint, varied building heights, anchorable collision bodies, and distant giant-wall/tower silhouettes.
+- Expanded right-side camera orbit to yaw and pitch, with a vertical look range from 45 degrees down to 75 degrees up while retaining SpringArm3D collision and smoothed follow.
+- Set walking speed to 3.5 m/s and running speed to 8.0 m/s, with a 0.65 joystick magnitude run threshold.
+- Added forward torso lean and a gradual camera FOV increase while running.
+- Strengthened idle breathing and head sway, visible walk/run arm and leg swings, and a dedicated airborne pose; the visual node paths are resolved explicitly.
+
+### Performance and scope
+- Retained the Compatibility renderer, shared procedural shader materials, batched distant towers, and shadowless directional light.
+- No external binary assets, grappling mechanics, enemies, combat, or franchise-specific character assets.
+
 ## [0.1.0] - 2026-12-26
 
 ### Added
