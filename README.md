@@ -2,9 +2,9 @@
 
 **An unofficial fan tribute inspired by Attack on Titan**
 
-**Current version:** 0.1.0 — Phase 1A procedural walkable blockout.
+**Current version:** 0.1.1 — Phase 1A.1 visual and control fixes.
 
-Walls of Freedom is an Android-only Godot 4.8 project. Phase 1A adds an original primitive character, an original street-canyon environment, cel-shaded materials, and basic touch movement. The project is still a blockout; it is not a complete game.
+Walls of Freedom is an Android-only Godot 4.8 project. Phase 1A.1 refines the original character animation, camera orbit, walk/run feel, and old-district architecture. The project is still a blockout; it is not a complete game.
 
 **Repository:** https://github.com/Junepo9/Walls-of-freedoms
 
@@ -14,20 +14,20 @@ Walls of Freedom is an Android-only Godot 4.8 project. Phase 1A adds an original
 - Android target using the Compatibility renderer.
 - Landscape 1280×720 design viewport with touch controls.
 
-## Phase 1A controls
+## Phase 1A.1 controls
 
-- **Left virtual joystick:** walk; push farther for a run.
-- **Right-side drag:** orbit the follow camera.
+- **Left virtual joystick:** walk at 3.5 m/s; push beyond 65% deflection to run at 8 m/s.
+- **Right-side drag:** orbit the follow camera horizontally and vertically.
 - **JUMP button:** jump.
 - **Desktop preview:** WASD or arrow keys to move, Shift to run, right mouse drag to orbit, and Space to jump.
 
-The scene contains ten primary buildings, a distant skyline silhouette, a reusable humanoid scene, and a simple collision-safe follow camera. The environment uses primitive meshes and procedural shader materials rather than downloaded binary art assets. The target is a modest draw-call budget (approximately 60 by scene construction); actual FPS and renderer behavior still need to be measured on the Huawei test phone.
+The scene contains ten primary buildings with warm plaster, stone bases, timber accents, pitched tiled roofs and chimneys, plus a distant giant-wall and tower silhouette, a reusable humanoid scene, and a simple collision-safe follow camera. The environment uses primitive meshes and procedural shader materials rather than downloaded binary art assets. The target is a modest draw-call budget (approximately 60 by scene construction); actual FPS and renderer behavior still need to be measured on the Huawei test phone.
 
 ## Android APK builds
 
-The `Android APK Build` workflow runs on pushes to `main`, version tags (`v*`), and manual dispatch. The Phase 1A structural check and Godot headless scene-startup check run before the APK export.
+The `Android APK Build` workflow runs on pushes to `main`, version tags (`v*`), and manual dispatch. The Phase 1A.1 structure and control checks and Godot headless scene-startup check run before the APK export.
 
-A successful run uploads `walls-of-freedom-v0.1.0-apk`, containing `walls-of-freedom-v0.1.0.apk`. Version-tag builds also attach the APK to a GitHub Release.
+A successful run uploads `walls-of-freedom-v0.1.1-apk`, containing `walls-of-freedom-v0.1.1.apk`. Version-tag builds also attach the APK to a GitHub Release.
 
 The tester only needs the APK; Godot Editor and Android Studio are not required on the phone. This is a debug-signed APK intended for testing, not store distribution.
 
@@ -48,4 +48,4 @@ The project is **takedown-ready**. If a relevant rights holder raises a concern 
 
 ## Current scope
 
-Phase 1A only: procedural art, street blockout, walking, running, jumping, and camera orbit. No grappling or combat systems, and no enemies are included.
+Phase 1A.1 remains a procedural art and movement blockout: walking, running, jumping, and two-axis camera orbit. No grappling or combat systems, and no enemies are included.
