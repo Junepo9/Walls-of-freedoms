@@ -59,7 +59,6 @@ jobs:
           cp -a "$unpack_dir/templates/." "$template_dir/"
           test -f "$template_dir/android_debug.apk"
           test -f "$template_dir/android_release.apk"
-          echo "Installed Godot 4.8 export templates in $template_dir"
 
       - name: Verify cached Android templates
         shell: bash
@@ -100,24 +99,33 @@ jobs:
 
       - name: Import project assets
         shell: bash
-        run: |
-          set -euo pipefail
-          godot --headless --path . --import
+        run: godot --headless --path . --import
 
-      - name: Validate Phase 1A.1 project structure
-        shell: bash
+      - name: Validate Phase 1A.2b structure and material assignments
         run: python3 tests/phase1a_structure.py
 
-      - name: Run Phase 1A.1 headless scene smoke test
+      - name: Run articulated character physics regression test
+        shell: bash
+        run: |
+          set -euo pipefail
+          godot --headless --path . --script res://tests/character_joint_test.gd 2>&1 | tee character_joint.log
+          if grep -q "SCRIPT ERROR" character_joint.log; then
+            echo "::error::GDScript error detected in articulated character test"
+            exit 1
+          fi
+          grep -q "CHARACTER_JOINT_TEST_OK" character_joint.log
+
+      - name: Run Phase 1A.2b headless scene smoke test
         shell: bash
         run: |
           set -euo pipefail
           godot --headless --path . --quit-after 3 2>&1 | tee phase1a.log
           if grep -q "SCRIPT ERROR" phase1a.log; then
-            echo "::error::GDScript error detected in Phase 1A.1 scene startup"
+            echo "::error::GDScript error detected in scene startup"
             exit 1
           fi
           grep -q "PHASE1A_OK" phase1a.log
+          grep -q "CAMERA_SPRING_ARM_READY" phase1a.log
 
       - name: Export Android debug APK
         shell: bash
@@ -127,18 +135,17 @@ jobs:
           export GODOT_ANDROID_KEYSTORE_DEBUG_PATH="$HOME/.android/debug.keystore"
           export GODOT_ANDROID_KEYSTORE_DEBUG_USER="androiddebugkey"
           export GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD="android"
-          godot --headless --path . --export-debug "Android" build/walls-of-freedom-v0.1.1.apk
-          test -s build/walls-of-freedom-v0.1.1.apk
-          unzip -t build/walls-of-freedom-v0.1.1.apk
-          echo "APK_SIZE_BYTES=$(stat -c '%s' build/walls-of-freedom-v0.1.1.apk)" >> "$GITHUB_OUTPUT"
-          ls -lh build/walls-of-freedom-v0.1.1.apk
-          sha256sum build/walls-of-freedom-v0.1.1.apk
+          godot --headless --path . --export-debug "Android" build/walls-of-freedom-v0.1.2.apk
+          test -s build/walls-of-freedom-v0.1.2.apk
+          unzip -t build/walls-of-freedom-v0.1.2.apk
+          ls -lh build/walls-of-freedom-v0.1.2.apk
+          sha256sum build/walls-of-freedom-v0.1.2.apk
 
       - name: Upload Android APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: walls-of-freedom-v0.1.1-apk
-          path: build/walls-of-freedom-v0.1.1.apk
+          name: walls-of-freedom-v0.1.2-apk
+          path: build/walls-of-freedom-v0.1.2.apk
           if-no-files-found: error
           retention-days: 30
 
@@ -147,6 +154,6 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           name: Walls of Freedom ${{ github.ref_name }}
-          files: build/walls-of-freedom-v0.1.1.apk
+          files: build/walls-of-freedom-v0.1.2.apk
           fail_on_unmatched_files: true
           generate_release_notes: true
