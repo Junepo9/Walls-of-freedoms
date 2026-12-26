@@ -72,6 +72,11 @@ func _input(event: InputEvent) -> void:
 		elif drag.index == _orbit_finger:
 			_apply_orbit(drag.relative)
 
+	elif event is InputEventKey:
+		var key_event := event as InputEventKey
+		if key_event.pressed and not key_event.echo and key_event.keycode == KEY_SPACE:
+			request_jump()
+
 	elif event is InputEventMouseButton:
 		var mouse_button := event as InputEventMouseButton
 		if mouse_button.button_index == MOUSE_BUTTON_RIGHT:
