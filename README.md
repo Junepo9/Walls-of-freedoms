@@ -2,32 +2,40 @@
 
 **An unofficial fan tribute inspired by Attack on Titan**
 
-**Current version:** 0.1.1 — Phase 1A.1 visual and control fixes.
+**Current version:** 0.1.2 — articulated character, camera collision, and warm district visual pass.
 
-Walls of Freedom is an Android-only Godot 4.8 project. Phase 1A.1 refines the original character animation, camera orbit, walk/run feel, and old-district architecture. The project is still a blockout; it is not a complete game.
+Walls of Freedom is an Android-only Godot 4.8 project. Phase 1A.2b replaces the loose primitive animation with a true procedural joint hierarchy, tightens camera collision, and applies direct warm StandardMaterial3D assignments to the old-district buildings. The project remains a small playable blockout, not a complete game.
 
 **Repository:** https://github.com/Junepo9/Walls-of-freedoms
 
 ## Requirements
 
-- Godot **4.8-stable**
+- Godot 4.8-stable
 - Android target using the Compatibility renderer.
 - Landscape 1280×720 design viewport with touch controls.
 
-## Phase 1A.1 controls
+## Controls
 
 - **Left virtual joystick:** walk at 3.5 m/s; push beyond 65% deflection to run at 8 m/s.
 - **Right-side drag:** orbit the follow camera horizontally and vertically.
 - **JUMP button:** jump.
 - **Desktop preview:** WASD or arrow keys to move, Shift to run, right mouse drag to orbit, and Space to jump.
 
-The scene contains ten primary buildings with warm plaster, stone bases, timber accents, pitched tiled roofs and chimneys, plus a distant giant-wall and tower silhouette, a reusable humanoid scene, and a simple collision-safe follow camera. The environment uses primitive meshes and procedural shader materials rather than downloaded binary art assets. The target is a modest draw-call budget (approximately 60 by scene construction); actual FPS and renderer behavior still need to be measured on the Huawei test phone.
+## Phase 1A.2b implementation
+
+The cadet uses a real transform hierarchy: pelvis → torso → head; torso → shoulders → elbows → hands; pelvis → hip pivots → upper legs → knees → lower legs → feet. Limb meshes are offset below their pivots, and the gait runs in physics processing. Idle keeps the legs planted; walk and run use opposite arm/leg phases; running bends the elbows and lifts the knees; jumping tucks both knees. Only the torso leans. The Visual root remains unrotated, and a dedicated GDScript regression test checks those invariants.
+
+The ten-building street canyon uses direct StandardMaterial3D surface overrides: warm ochre plaster, weathered dark stone, terracotta roof tiles, dark oak timber, and dark window glass. Facades have visible stone bases, timber beams, paired arched windows, pitched roof slopes, ridge caps, and chimneys.
+
+The follow camera uses a 6 m SpringArm3D with a 0.5 m sweep margin, building collision mask, player exclusion, and a 0.05 m near plane. A periodic overlap query warns if the camera enters an anchorable building collider.
+
+All geometry and materials are procedural/original. No paid 3D service, downloaded model, copyrighted franchise asset, or cloud export is required.
 
 ## Android APK builds
 
-The `Android APK Build` workflow runs on pushes to `main`, version tags (`v*`), and manual dispatch. The Phase 1A.1 structure and control checks and Godot headless scene-startup check run before the APK export.
+The Android APK Build workflow runs on pushes to main, version tags (v*), and manual dispatch. It imports the project, validates structure and material assignments, runs the articulated-character physics regression test, performs a headless scene startup test, then exports the debug APK.
 
-A successful run uploads `walls-of-freedom-v0.1.1-apk`, containing `walls-of-freedom-v0.1.1.apk`. Version-tag builds also attach the APK to a GitHub Release.
+A successful run uploads walls-of-freedom-v0.1.2-apk, containing walls-of-freedom-v0.1.2.apk. Version-tag builds also attach the APK to a GitHub Release.
 
 The tester only needs the APK; Godot Editor and Android Studio are not required on the phone. This is a debug-signed APK intended for testing, not store distribution.
 
@@ -44,8 +52,4 @@ The project is **takedown-ready**. If a relevant rights holder raises a concern 
 ## Project links
 
 - Repository: https://github.com/Junepo9/Walls-of-freedoms
-- Changelog: [CHANGELOG.md](CHANGELOG.md)
-
-## Current scope
-
-Phase 1A.1 remains a procedural art and movement blockout: walking, running, jumping, and two-axis camera orbit. No grappling or combat systems, and no enemies are included.
+- Changelog: CHANGELOG.md
