@@ -80,12 +80,12 @@ func _build_ground() -> void:
 
 
 func _build_street() -> void:
-	var heights := [30.0, 42.0, 55.0, 36.0, 48.0]
-	var widths := [14.0, 16.0, 13.0, 17.0, 15.0]
-	var street_positions := [24.0, 3.0, -18.0, -39.0, -60.0]
+	var heights: Array[float] = [30.0, 42.0, 55.0, 36.0, 48.0]
+	var widths: Array[float] = [14.0, 16.0, 13.0, 17.0, 15.0]
+	var street_positions: Array[float] = [24.0, 3.0, -18.0, -39.0, -60.0]
 
 	for index in range(5):
-		for side in [-1.0, 1.0]:
+		for side: float in [-1.0, 1.0]:
 			var building := BUILDING_SCENE.instantiate() as Node3D
 			building.position = Vector3(side * 17.5, 0.0, street_positions[index])
 			building.scale = Vector3(widths[index] / 16.0, heights[index] / 32.0, 1.0)
@@ -102,16 +102,16 @@ func _build_background_silhouette() -> void:
 	multimesh.mesh = tower_mesh
 	multimesh.instance_count = 3
 
-	var tower_locations := [
+	var tower_locations: Array[Vector3] = [
 		Vector3(-39.0, 20.0, -82.0),
 		Vector3(0.0, 27.0, -88.0),
 		Vector3(39.0, 18.0, -82.0),
 	]
-	var tower_heights := [40.0, 54.0, 36.0]
+	var tower_heights: Array[float] = [40.0, 54.0, 36.0]
 	for index in range(3):
-		var stretch := tower_heights[index] / 42.0
-		var basis := Basis().scaled(Vector3(1.0, stretch, 1.0))
-		var origin := tower_locations[index]
+		var stretch: float = tower_heights[index] / 42.0
+		var basis: Basis = Basis().scaled(Vector3(1.0, stretch, 1.0))
+		var origin: Vector3 = tower_locations[index]
 		origin.y = tower_heights[index] * 0.5
 		multimesh.set_instance_transform(index, Transform3D(basis, origin))
 
