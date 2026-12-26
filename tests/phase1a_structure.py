@@ -39,6 +39,8 @@ def main() -> None:
         '[node name="HipR" type="Node3D" parent="Visual/Pelvis"]',
         '[node name="UpperLegR" type="Node3D" parent="Visual/Pelvis/HipR"]',
         '[node name="KneeR" type="Node3D" parent="Visual/Pelvis/HipR/UpperLegR"]',
+        '[node name="FootL" type="Node3D" parent="Visual/Pelvis/HipL/UpperLegL/KneeL"]',
+        '[node name="FootR" type="Node3D" parent="Visual/Pelvis/HipR/UpperLegR/KneeR"]',
     ]
     for node in expected:
         assert node in character, f"Joint hierarchy missing: {node}"
@@ -57,7 +59,9 @@ def main() -> None:
     building = read("scenes/building.tscn")
     for node in ("BuildingBody", "StoneBase", "RoofSlopeLeft", "RoofSlopeRight",
                  "RoofRidge", "Chimney", "WindowFrameLeft", "WindowGlassLeft",
-                 "WindowFrameRight", "WindowGlassRight", "TimberBeamLeft", "TimberBeamRight"):
+                 "WindowFrameRight", "WindowGlassRight", "TimberBeamLeft", "TimberBeamRight",
+                 "WindowFrameStreetLeftNear", "WindowFrameStreetRightNear",
+                 "TimberSideBeamLeftNear", "TimberSideBeamRightNear"):
         assert f'name="{node}"' in building, f"Visible district detail missing: {node}"
     for material in ("plaster_warm", "stone_base_warm", "roof_terracotta",
                      "timber_dark", "window_glass_warm"):
