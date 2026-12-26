@@ -2,26 +2,34 @@
 
 **An unofficial fan tribute inspired by Attack on Titan**
 
-**Project status:** Phase 0 foundation only. No gameplay has been implemented.
+**Current version:** 0.1.0 — Phase 1A procedural walkable blockout.
 
-Walls of Freedom is an Android-only Godot project. This repository currently contains the project foundation, a simple start-screen placeholder, and a GitHub Actions smoke test.
+Walls of Freedom is an Android-only Godot 4.8 project. Phase 1A adds an original primitive character, an original street-canyon environment, cel-shaded materials, and basic touch movement. The project is still a blockout; it is not a complete game.
 
 **Repository:** https://github.com/Junepo9/Walls-of-freedoms
 
 ## Requirements
 
 - Godot **4.8-stable**
-- Android target; configured with the Compatibility renderer and touch input support.
+- Android target using the Compatibility renderer.
+- Landscape 1280×720 design viewport with touch controls.
 
-## Phase 0 verification
+## Phase 1A controls
 
-The main scene prints `PHASE0_OK` when it starts. GitHub Actions runs the Godot 4.8 headless import/startup smoke test and exports an Android debug APK using the built-in Android export templates. The export workflow caches those templates between runs.
+- **Left virtual joystick:** walk; push farther for a run.
+- **Right-side drag:** orbit the follow camera.
+- **JUMP button:** jump.
+- **Desktop preview:** WASD or arrow keys to move, Shift to run, right mouse drag to orbit, and Space to jump.
+
+The scene contains ten primary buildings, a distant skyline silhouette, a reusable humanoid scene, and a simple collision-safe follow camera. The environment uses primitive meshes and procedural shader materials rather than downloaded binary art assets. The target is a modest draw-call budget (approximately 60 by scene construction); actual FPS and renderer behavior still need to be measured on the Huawei test phone.
 
 ## Android APK builds
 
-The `Android APK Build` workflow runs on pushes to `main`, version tags (`v*`), and manual dispatch. Successful runs publish the debug APK as an Actions artifact named `walls-of-freedom-debug-apk`. Version-tag builds also attach the APK to a GitHub Release.
+The `Android APK Build` workflow runs on pushes to `main`, version tags (`v*`), and manual dispatch. The Phase 1A structural check and Godot headless scene-startup check run before the APK export.
 
-The tester only needs the APK from the workflow run or Release; the Godot editor and Android Studio are not required on the phone. The APK uses a debug signing key and is intended for testing, not store distribution.
+A successful run uploads `walls-of-freedom-v0.1.0-apk`, containing `walls-of-freedom-v0.1.0.apk`. Version-tag builds also attach the APK to a GitHub Release.
+
+The tester only needs the APK; Godot Editor and Android Studio are not required on the phone. This is a debug-signed APK intended for testing, not store distribution.
 
 ## Disclaimer
 
@@ -40,4 +48,4 @@ The project is **takedown-ready**. If a relevant rights holder raises a concern 
 
 ## Current scope
 
-Phase 0 only: project identity, placeholder start screen, and automated smoke verification. No gameplay, combat, movement systems, or franchise-specific characters or creatures are included.
+Phase 1A only: procedural art, street blockout, walking, running, jumping, and camera orbit. No grappling or combat systems, and no enemies are included.
